@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Sem rosto. Só sinal. Frequências no silêncio, vídeos nas entrelinhas e seleções fora do comum." />
+  <meta name="theme-color" content="#0B0C0E" />
+  <title>SYLENNS — Frequência • Sombra • Sinal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-main: #0B0C0E;
+      --bg-card: #16181D;
+      --text-main: #E8EAED;
+      --text-muted: #8A9099;
+      --accent: #4F8FA6;
+      --accent-hover: #62aac4;
+      --border: rgba(232, 234, 237, 0.08);
+      --border-hover: rgba(79, 143, 166, 0.55);
+      --bg-card-hover: #1b1e25;
+      --radius-lg: 12px;
+      --radius-sm: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background-image: radial-gradient(circle at 50% 0%, rgba(79, 143, 166, 0.14) 0%, transparent 55%);
+      background-repeat: no-repeat;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 720px;
+      padding: 36px 16px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 36px;
+    }
+
+    /* Cabeçalho / Perfil */
+    header {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .logo-circle {
+      width: 88px;
+      height: 88px;
+      border-radius: 50%;
+      background-color: var(--bg-card);
+      border: 1px solid rgba(79, 143, 166, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 28px rgba(79, 143, 166, 0.18);
+      overflow: hidden;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .logo-circle:hover {
+      transform: scale(1.03);
+      box-shadow: 0 0 36px rgba(79, 143, 166, 0.28);
+    }
+
+    .logo-circle img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    h1 {
+      font-size: 1.85rem;
+      font-weight: 400;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      padding-left: 0.35em; /* compensa o letter-spacing no alinhamento central */
+    }
+
+    .tagline {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      letter-spacing: 0.05em;
+      max-width: 440px;
+    }
+
+    /* Títulos de seção */
+    .section-title {
+      font-size: 0.78rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.22em;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .section-title::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background-color: var(--border);
+    }
+
+    /* Botões principais */
+    .links-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .btn-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 15px 20px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      color: var(--text-main);
+      text-decoration: none;
+      transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .btn-link:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+      background-color: var(--bg-card-hover);
+    }
+
+    .btn-link:focus-visible,
+    .btn-cta:focus-visible,
+    footer a:focus-visible {
+      outline: 2px solid var(--accent-hover);
+      outline-offset: 2px;
+    }
+
+    .btn-link .btn-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .btn-link strong {
+      font-size: 0.98rem;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+    }
+
+    .btn-link span {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .btn-link .arrow {
+      color: var(--accent);
+      font-size: 1.2rem;
+      flex-shrink: 0;
+      transition: transform 0.2s ease, color 0.2s ease;
+    }
+
+    .btn-link:hover .arrow {
+      transform: translateX(4px);
+      color: var(--accent-hover);
+    }
+
+    /* Seção Achados & Seleções */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+    }
+
+    .product-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .product-card:hover {
+      border-color: var(--border-hover);
+      transform: translateY(-2px);
+    }
+
+    .product-badge {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent-hover);
+    }
+
+    .product-card h3 {
+      font-size: 1rem;
+      font-weight: 500;
+      margin-top: 6px;
+      color: var(--text-main);
+    }
+
+    .product-card p {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    .btn-cta {
+      display: inline-block;
+      text-align: center;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      background-color: var(--accent);
+      color: #0B0C0E;
+      font-weight: 600;
+      font-size: 0.85rem;
+      text-decoration: none;
+      letter-spacing: 0.04em;
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .btn-cta:hover {
+      background-color: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    /* Rodapé */
+    footer {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+
+    footer a {
+      color: var(--text-main);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(79, 143, 166, 0.45);
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    footer a:hover {
+      color: var(--accent-hover);
+      border-bottom-color: var(--accent-hover);
+    }
+
+    /* Escala mobile-first para telas maiores */
+    @media (min-width: 640px) {
+      .container {
+        padding: 48px 20px 64px;
+        gap: 40px;
+      }
+
+      h1 {
+        font-size: 2rem;
+      }
+
+      .tagline {
+        font-size: 0.95rem;
+        letter-spacing: 0.08em;
+      }
+
+      .btn-link {
+        padding: 16px 22px;
+      }
+
+      .products-grid {
+        gap: 16px;
+      }
+    }
+
+    /* Acessibilidade: respeitar preferência de movimento reduzido */
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <!-- Cabeçalho -->
+    <header>
+      <div class="logo-circle">
+        <img src="logo.jpeg" alt="Logo Sylenns">
+      </div>
+      <h1>SYLENNS</h1>
+      <p class="tagline">Sem rosto. Só sinal. Frequências no silêncio, vídeos nas entrelinhas e seleções fora do comum.</p>
+    </header>
+
+    <!-- Links principais -->
+    <section aria-labelledby="heading-canais">
+      <h2 id="heading-canais" class="section-title">Canais</h2>
+      <nav class="links-grid" aria-label="Canais oficiais Sylenns">
+        <!-- TODO: Substituir pela URL pública de artista ou playlist do Sylenns no Spotify -->
+        <a href="https://open.spotify.com/" target="_blank" rel="noopener noreferrer" class="btn-link" aria-label="Ouvir Sylenns no Spotify (abre em nova aba)">
+          <div class="btn-info">
+            <strong>Ouvir no Spotify</strong>
+            <span>Frequências e playlists oficiais</span>
+          </div>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+
+        <a href="https://www.youtube.com/channel/UCXGCv86RHvPL93aCczGhQHQ" target="_blank" rel="noopener noreferrer" class="btn-link" aria-label="Assistir ao canal oficial Sylenns no YouTube (abre em nova aba)">
+          <div class="btn-info">
+            <strong>Assistir no YouTube</strong>
+            <span>Canal oficial Sylenns</span>
+          </div>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+
+        <a href="https://www.instagram.com/sylenns.oficial/" target="_blank" rel="noopener noreferrer" class="btn-link" aria-label="Seguir @sylenns.oficial no Instagram (abre em nova aba)">
+          <div class="btn-info">
+            <strong>Instagram</strong>
+            <span>@sylenns.oficial</span>
+          </div>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+
+        <a href="https://www.tiktok.com/@sylenns.oficial" target="_blank" rel="noopener noreferrer" class="btn-link" aria-label="Seguir @sylenns.oficial no TikTok (abre em nova aba)">
+          <div class="btn-info">
+            <strong>TikTok</strong>
+            <span>@sylenns.oficial</span>
+          </div>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+      </nav>
+    </section>
+
+    <!-- Seção Achados & Seleções -->
+    <section aria-labelledby="heading-achados">
+      <h2 id="heading-achados" class="section-title">Achados &amp; Seleções</h2>
+      <div class="products-grid">
+        <article class="product-card">
+          <div>
+            <span class="product-badge">Setup</span>
+            <h3>Produto Destaque 01</h3>
+            <p>Descrição curta e direta do produto ou acessório recomendado como afiliado.</p>
+          </div>
+          <a href="#" target="_blank" rel="noopener noreferrer" class="btn-cta" aria-label="Ver oferta de Produto Destaque 01 (abre em nova aba)">Ver oferta</a>
+        </article>
+
+        <article class="product-card">
+          <div>
+            <span class="product-badge">Áudio</span>
+            <h3>Produto Destaque 02</h3>
+            <p>Espaço para um fone, microfone, iluminação ou item que combine com a estética do canal.</p>
+          </div>
+          <a href="#" target="_blank" rel="noopener noreferrer" class="btn-cta" aria-label="Ver oferta de Produto Destaque 02 (abre em nova aba)">Ver oferta</a>
+        </article>
+
+        <article class="product-card">
+          <div>
+            <span class="product-badge">Exclusivo</span>
+            <h3>Produto Destaque 03</h3>
+            <p>Outro achado ou link de associado. Você pode duplicar este bloco quantas vezes quiser.</p>
+          </div>
+          <a href="#" target="_blank" rel="noopener noreferrer" class="btn-cta" aria-label="Ver oferta de Produto Destaque 03 (abre em nova aba)">Ver oferta</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- Rodapé -->
+    <footer>
+      <p>© 2026 Sylenns • Contato: <a href="mailto:sylenns@gmail.com">sylenns@gmail.com</a></p>
+    </footer>
+  </main>
+</body>
+</html>
