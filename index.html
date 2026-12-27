@@ -8,26 +8,35 @@
   <title>SYLENNS — Frequência • Sombra • Sinal</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg-main: #0B0C0E;
+      --bg-surface: #111317;
       --bg-card: #16181D;
+      --bg-card-hover: #1b1e25;
       --text-main: #E8EAED;
       --text-muted: #8A9099;
+      --text-soft: #B4BAC2;
       --accent: #4F8FA6;
       --accent-hover: #62aac4;
+      --accent-soft: rgba(79, 143, 166, 0.14);
       --border: rgba(232, 234, 237, 0.08);
       --border-hover: rgba(79, 143, 166, 0.55);
-      --bg-card-hover: #1b1e25;
-      --radius-lg: 12px;
+      --radius-lg: 14px;
+      --radius-md: 10px;
       --radius-sm: 8px;
+      --shadow-card: 0 10px 28px rgba(0, 0, 0, 0.28);
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
     }
 
     body {
@@ -38,47 +47,111 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      background-image: radial-gradient(circle at 50% 0%, rgba(79, 143, 166, 0.14) 0%, transparent 55%);
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(79, 143, 166, 0.16) 0%, transparent 50%),
+        radial-gradient(circle at 85% 40%, rgba(79, 143, 166, 0.05) 0%, transparent 40%);
       background-repeat: no-repeat;
-      line-height: 1.5;
+      line-height: 1.55;
       -webkit-font-smoothing: antialiased;
+    }
+
+    /* Barra de navegação fixa */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      width: 100%;
+      background: rgba(11, 12, 14, 0.82);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand-mini {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text-main);
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      font-size: 0.88rem;
+      text-transform: uppercase;
+    }
+
+    .brand-mini-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--accent);
+      box-shadow: 0 0 12px var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.82rem;
+      letter-spacing: 0.06em;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text-main);
     }
 
     .container {
       width: 100%;
-      max-width: 720px;
-      padding: 36px 16px 48px;
+      max-width: 960px;
+      padding: 40px 20px 64px;
       display: flex;
       flex-direction: column;
-      gap: 36px;
+      gap: 48px;
     }
 
-    /* Cabeçalho / Perfil */
+    /* Cabeçalho / Hero */
     header {
       text-align: center;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 14px;
+      gap: 16px;
+      padding: 12px 0 6px;
     }
 
     .logo-circle {
-      width: 88px;
-      height: 88px;
+      width: 96px;
+      height: 96px;
       border-radius: 50%;
       background-color: var(--bg-card);
-      border: 1px solid rgba(79, 143, 166, 0.35);
+      border: 1px solid rgba(79, 143, 166, 0.45);
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 0 28px rgba(79, 143, 166, 0.18);
+      box-shadow: 0 0 36px rgba(79, 143, 166, 0.22);
       overflow: hidden;
       transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
 
     .logo-circle:hover {
-      transform: scale(1.03);
-      box-shadow: 0 0 36px rgba(79, 143, 166, 0.28);
+      transform: scale(1.04);
+      box-shadow: 0 0 44px rgba(79, 143, 166, 0.34);
     }
 
     .logo-circle img {
@@ -88,29 +161,92 @@
       display: block;
     }
 
-    h1 {
-      font-size: 1.85rem;
-      font-weight: 400;
-      letter-spacing: 0.35em;
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background-color: var(--accent-soft);
+      border: 1px solid rgba(79, 143, 166, 0.32);
+      color: var(--accent-hover);
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
-      padding-left: 0.35em; /* compensa o letter-spacing no alinhamento central */
+      font-weight: 500;
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      font-weight: 500;
+      letter-spacing: 0.36em;
+      text-transform: uppercase;
+      padding-left: 0.36em;
     }
 
     .tagline {
-      color: var(--text-muted);
-      font-size: 0.92rem;
-      letter-spacing: 0.05em;
-      max-width: 440px;
+      color: var(--text-soft);
+      font-size: 0.98rem;
+      letter-spacing: 0.04em;
+      max-width: 560px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 6px;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-decoration: none;
+      letter-spacing: 0.04em;
+      transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: #0B0C0E;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background-color: var(--bg-card);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      background-color: var(--bg-card-hover);
+      transform: translateY(-1px);
     }
 
     /* Títulos de seção */
+    .section-header {
+      margin-bottom: 18px;
+    }
+
     .section-title {
-      font-size: 0.78rem;
-      font-weight: 500;
+      font-size: 0.8rem;
+      font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 0.22em;
-      color: var(--text-muted);
-      margin-bottom: 14px;
+      color: var(--accent-hover);
       display: flex;
       align-items: center;
       gap: 12px;
@@ -123,10 +259,74 @@
       background-color: var(--border);
     }
 
-    /* Botões principais */
-    .links-grid {
+    .section-subtitle {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-top: 6px;
+    }
+
+    /* Seção Como Funciona */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    .step-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
       display: flex;
       flex-direction: column;
+      gap: 10px;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .step-card:hover {
+      border-color: rgba(79, 143, 166, 0.35);
+      transform: translateY(-2px);
+    }
+
+    .step-number {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background-color: var(--accent-soft);
+      border: 1px solid rgba(79, 143, 166, 0.4);
+      color: var(--accent-hover);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .step-card h3 {
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--text-main);
+    }
+
+    .step-card p {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .transparency-note {
+      margin-top: 14px;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      background-color: rgba(79, 143, 166, 0.08);
+      border-left: 3px solid var(--accent);
+      color: var(--text-soft);
+      font-size: 0.83rem;
+    }
+
+    /* Canais Oficiais */
+    .links-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
       gap: 12px;
     }
 
@@ -135,7 +335,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 15px 20px;
+      padding: 16px 18px;
       background-color: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
@@ -150,13 +350,6 @@
       background-color: var(--bg-card-hover);
     }
 
-    .btn-link:focus-visible,
-    .btn-cta:focus-visible,
-    footer a:focus-visible {
-      outline: 2px solid var(--accent-hover);
-      outline-offset: 2px;
-    }
-
     .btn-link .btn-info {
       display: flex;
       flex-direction: column;
@@ -165,19 +358,18 @@
     }
 
     .btn-link strong {
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       font-weight: 500;
-      letter-spacing: 0.03em;
     }
 
     .btn-link span {
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       color: var(--text-muted);
     }
 
     .btn-link .arrow {
       color: var(--accent);
-      font-size: 1.2rem;
+      font-size: 1.15rem;
       flex-shrink: 0;
       transition: transform 0.2s ease, color 0.2s ease;
     }
@@ -187,55 +379,188 @@
       color: var(--accent-hover);
     }
 
-    /* Seção Achados & Seleções */
+    /* Filtros de categoria */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .filter-btn {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background-color: var(--bg-card);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn:hover {
+      color: var(--text-main);
+      border-color: rgba(79, 143, 166, 0.45);
+    }
+
+    .filter-btn.active {
+      background-color: var(--accent);
+      color: #0B0C0E;
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* Grid de Produtos */
     .products-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 18px;
     }
 
     .product-card {
       background-color: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
-      padding: 18px;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      gap: 16px;
+      box-shadow: var(--shadow-card);
       transition: border-color 0.2s ease, transform 0.2s ease;
     }
 
     .product-card:hover {
       border-color: var(--border-hover);
-      transform: translateY(-2px);
+      transform: translateY(-3px);
     }
 
-    .product-badge {
-      display: inline-block;
-      font-size: 0.7rem;
-      font-weight: 500;
+    .product-media {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      background: linear-gradient(135deg, #12161c 0%, #1d2630 100%);
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .product-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+
+    .product-card:hover .product-media img {
+      transform: scale(1.04);
+    }
+
+    .media-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
-      letter-spacing: 0.12em;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .media-placeholder svg {
+      width: 34px;
+      height: 34px;
+      stroke: var(--accent);
+      opacity: 0.85;
+    }
+
+    .product-tag {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(11, 12, 14, 0.82);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(79, 143, 166, 0.4);
       color: var(--accent-hover);
+      font-size: 0.68rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
     }
 
-    .product-card h3 {
-      font-size: 1rem;
-      font-weight: 500;
-      margin-top: 6px;
+    .product-body {
+      padding: 16px 18px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex: 1;
+      gap: 14px;
+    }
+
+    .product-info h3 {
+      font-size: 1.02rem;
+      font-weight: 600;
       color: var(--text-main);
+      line-height: 1.35;
     }
 
-    .product-card p {
+    .product-info p {
       font-size: 0.84rem;
       color: var(--text-muted);
       margin-top: 6px;
     }
 
+    .product-footer {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .price-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+    }
+
+    .price-value {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text-main);
+      letter-spacing: 0.02em;
+    }
+
+    .price-old {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      text-decoration: line-through;
+      margin-right: 6px;
+      font-weight: 400;
+    }
+
     .btn-cta {
-      display: inline-block;
-      text-align: center;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
       padding: 10px 14px;
       border-radius: var(--radius-sm);
       background-color: var(--accent);
@@ -252,13 +577,76 @@
       transform: translateY(-1px);
     }
 
+    /* FAQ Rápido */
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    details.faq-item {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      transition: border-color 0.2s ease;
+    }
+
+    details.faq-item[open] {
+      border-color: rgba(79, 143, 166, 0.45);
+    }
+
+    details.faq-item summary {
+      cursor: pointer;
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--text-main);
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    details.faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.faq-item summary::after {
+      content: "+";
+      color: var(--accent-hover);
+      font-size: 1.1rem;
+      font-weight: 500;
+    }
+
+    details.faq-item[open] summary::after {
+      content: "−";
+    }
+
+    details.faq-item p {
+      margin-top: 10px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* Foco acessível */
+    a:focus-visible,
+    button:focus-visible,
+    summary:focus-visible {
+      outline: 2px solid var(--accent-hover);
+      outline-offset: 2px;
+    }
+
     /* Rodapé */
     footer {
       text-align: center;
       color: var(--text-muted);
-      font-size: 0.8rem;
-      padding-top: 18px;
+      font-size: 0.82rem;
+      padding-top: 22px;
       border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
     }
 
     footer a {
@@ -273,59 +661,106 @@
       border-bottom-color: var(--accent-hover);
     }
 
-    /* Escala mobile-first para telas maiores */
-    @media (min-width: 640px) {
-      .container {
-        padding: 48px 20px 64px;
-        gap: 40px;
+    /* Ocultar itens filtrados */
+    .product-card.hidden {
+      display: none;
+    }
+
+    @media (max-width: 540px) {
+      .nav-links {
+        display: none;
       }
 
       h1 {
-        font-size: 2rem;
+        font-size: 1.75rem;
       }
 
-      .tagline {
-        font-size: 0.95rem;
-        letter-spacing: 0.08em;
-      }
-
-      .btn-link {
-        padding: 16px 22px;
-      }
-
-      .products-grid {
-        gap: 16px;
+      .container {
+        padding: 28px 16px 48px;
+        gap: 36px;
       }
     }
 
-    /* Acessibilidade: respeitar preferência de movimento reduzido */
     @media (prefers-reduced-motion: reduce) {
       *,
       *::before,
       *::after {
         transition-duration: 0.01ms !important;
         animation-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
       }
     }
   </style>
 </head>
 <body>
-  <main class="container">
+  <!-- Navegação superior -->
+  <nav class="topbar" aria-label="Navegação principal">
+    <div class="topbar-inner">
+      <a href="#topo" class="brand-mini">
+        <span class="brand-mini-dot" aria-hidden="true"></span>
+        SYLENNS
+      </a>
+      <div class="nav-links">
+        <a href="#como-funciona">Como funciona</a>
+        <a href="#canais">Canais</a>
+        <a href="#achados">Achados</a>
+        <a href="#duvidas">Dúvidas</a>
+      </div>
+    </div>
+  </nav>
+
+  <main id="topo" class="container">
     <!-- Cabeçalho -->
     <header>
       <div class="logo-circle">
-        <img src="logo.jpeg" alt="Logo Sylenns">
+        <img src="logo.jpeg" alt="Logo Sylenns" onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=&quot;font-size:1.5rem;letter-spacing:0.1em;color:#62aac4;font-weight:600;&quot;>S</span>';">
       </div>
+      <span class="hero-pill">Vitrine Oficial • Curadoria Independente</span>
       <h1>SYLENNS</h1>
-      <p class="tagline">Sem rosto. Só sinal. Frequências no silêncio, vídeos nas entrelinhas e seleções fora do comum.</p>
+      <p class="tagline">Sem rosto. Só sinal. Frequências no silêncio, vídeos nas entrelinhas e seleções fora do comum reunidas em um só lugar.</p>
+      <div class="hero-actions">
+        <a href="#achados" class="btn-primary">Explorar Achados</a>
+        <a href="#como-funciona" class="btn-secondary">Como funciona o site</a>
+      </div>
     </header>
 
+    <!-- Seção Como Funciona -->
+    <section id="como-funciona" aria-labelledby="heading-como">
+      <div class="section-header">
+        <h2 id="heading-como" class="section-title">Como funciona</h2>
+        <p class="section-subtitle">Entenda rapidamente como usar os canais e aproveitar as seleções desta vitrine.</p>
+      </div>
+      <div class="steps-grid">
+        <article class="step-card">
+          <div class="step-number">01</div>
+          <h3>Explore a curadoria</h3>
+          <p>Reunimos aqui os links oficiais do projeto Sylenns e uma seleção enxuta de produtos úteis e custo-benefício encontrados na Shopee.</p>
+        </article>
+        <article class="step-card">
+          <div class="step-number">02</div>
+          <h3>Filtre e compare</h3>
+          <p>Use os filtros por categoria abaixo para encontrar rapidamente áudio, ferramentas ou acessórios de moto, conferindo fotos, descrição e faixa de preço.</p>
+        </article>
+        <article class="step-card">
+          <div class="step-number">03</div>
+          <h3>Compra segura na loja</h3>
+          <p>Ao clicar em “Ver oferta na Shopee”, você é direcionado diretamente ao anúncio oficial na plataforma, onde confirma valor atual, frete e avaliações.</p>
+        </article>
+      </div>
+      <div class="transparency-note">
+        <strong>Aviso de transparência:</strong> Os preços exibidos nesta vitrine são referências e podem variar conforme promoções, cupons e estoque da Shopee. Os links podem ser links de afiliado — você não paga nada a mais por isso.
+      </div>
+    </section>
+
     <!-- Links principais -->
-    <section aria-labelledby="heading-canais">
-      <h2 id="heading-canais" class="section-title">Canais</h2>
+    <section id="canais" aria-labelledby="heading-canais">
+      <div class="section-header">
+        <h2 id="heading-canais" class="section-title">Canais Oficiais</h2>
+        <p class="section-subtitle">Acompanhe as frequências, vídeos e atualizações do Sylenns.</p>
+      </div>
       <nav class="links-grid" aria-label="Canais oficiais Sylenns">
         <!-- TODO: Substituir pela URL pública de artista ou playlist do Sylenns no Spotify -->
-        <a href="https://open.spotify.com/" target="_blank" rel="noopener noreferrer" class="btn-link" aria-label="Ouvir Sylenns no Spotify (abre em nova aba)">
+        <a href="https://open.spotify.com/" target="_blank" rel="noopener noreferrer" class="btn-link">
           <div class="btn-info">
             <strong>Ouvir no Spotify</strong>
             <span>Frequências e playlists oficiais</span>
@@ -333,7 +768,7 @@
           <span class="arrow" aria-hidden="true">→</span>
         </a>
 
-        <a href="https://www.youtube.com/channel/UCXGCv86RHvPL93aCczGhQHQ" target="_blank" rel="noopener noreferrer" class="btn-link" aria-label="Assistir ao canal oficial Sylenns no YouTube (abre em nova aba)">
+        <a href="https://www.youtube.com/channel/UCXGCv86RHvPL93aCczGhQHQ" target="_blank" rel="noopener noreferrer" class="btn-link">
           <div class="btn-info">
             <strong>Assistir no YouTube</strong>
             <span>Canal oficial Sylenns</span>
@@ -341,7 +776,7 @@
           <span class="arrow" aria-hidden="true">→</span>
         </a>
 
-        <a href="https://www.instagram.com/sylenns.oficial/" target="_blank" rel="noopener noreferrer" class="btn-link" aria-label="Seguir @sylenns.oficial no Instagram (abre em nova aba)">
+        <a href="https://www.instagram.com/sylenns.oficial/" target="_blank" rel="noopener noreferrer" class="btn-link">
           <div class="btn-info">
             <strong>Instagram</strong>
             <span>@sylenns.oficial</span>
@@ -349,7 +784,7 @@
           <span class="arrow" aria-hidden="true">→</span>
         </a>
 
-        <a href="https://www.tiktok.com/@sylenns.oficial" target="_blank" rel="noopener noreferrer" class="btn-link" aria-label="Seguir @sylenns.oficial no TikTok (abre em nova aba)">
+        <a href="https://www.tiktok.com/@sylenns.oficial" target="_blank" rel="noopener noreferrer" class="btn-link">
           <div class="btn-info">
             <strong>TikTok</strong>
             <span>@sylenns.oficial</span>
@@ -360,45 +795,204 @@
     </section>
 
     <!-- Seção Achados & Seleções -->
-    <section aria-labelledby="heading-achados">
-      <h2 id="heading-achados" class="section-title">Achados &amp; Seleções</h2>
-      <div class="products-grid">
-        <article class="product-card">
-          <div>
-            <span class="product-badge">Setup • AliExpress</span>
-            <h3>Luz de Monitor Minimalista</h3>
-            <p>Iluminação indireta para setup noturno sem reflexo na tela e estética limpa.</p>
+    <section id="achados" aria-labelledby="heading-achados">
+      <div class="section-header">
+        <h2 id="heading-achados" class="section-title">Achados &amp; Seleções</h2>
+        <p class="section-subtitle">Produtos selecionados com espaço para imagem real e preço atualizado. Dica: edite o src da imagem e o valor diretamente no código.</p>
+      </div>
+
+      <!-- Filtros por categoria -->
+      <div class="filter-bar" role="group" aria-label="Filtrar produtos por categoria">
+        <button class="filter-btn active" data-filter="todos">Todos</button>
+        <button class="filter-btn" data-filter="audio">Áudio</button>
+        <button class="filter-btn" data-filter="ferramentas">Ferramentas</button>
+        <button class="filter-btn" data-filter="moto">Moto</button>
+      </div>
+
+      <div class="products-grid" id="products-grid">
+        <!-- Produto 1 -->
+        <article class="product-card" data-category="ferramentas">
+          <div class="product-media">
+            <span class="product-tag">Ferramentas • Shopee</span>
+            <!-- Para usar foto real, troque a div.media-placeholder por: <img src="imagens/soquete.jpg" alt="Jogo de Soquete 40 Peças"> -->
+            <div class="media-placeholder">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+              </svg>
+              <span>Inserir foto do produto</span>
+            </div>
           </div>
-          <!-- TODO: Colar o link real de afiliado (AliExpress) -->
-          <a href="#" target="_blank" rel="noopener noreferrer" class="btn-cta" aria-label="Ver oferta de Luz de Monitor Minimalista (abre em nova aba)">Ver oferta</a>
+          <div class="product-body">
+            <div class="product-info">
+              <h3>Jogo de Soquete 40 Peças</h3>
+              <p>Chave catraca reversível, resistente à pressão e à abrasão. Ideal para pequenos reparos e manutenção.</p>
+            </div>
+            <div class="product-footer">
+              <div class="price-row">
+                <span class="price-label">Preço médio</span>
+                <span class="price-value">R$ 00,00</span>
+              </div>
+              <a href="https://s.shopee.com.br/3g6LG29Pfp" target="_blank" rel="noopener noreferrer" class="btn-cta">Ver oferta na Shopee →</a>
+            </div>
+          </div>
         </article>
 
-        <article class="product-card">
-          <div>
-            <span class="product-badge">Áudio • Shopee</span>
-            <h3>Fone Bluetooth Over-Ear</h3>
-            <p>Acabamento preto fosco, grave encorpado e isolamento para foco e madrugadas.</p>
+        <!-- Produto 2 -->
+        <article class="product-card" data-category="audio">
+          <div class="product-media">
+            <span class="product-tag">Áudio • Shopee</span>
+            <div class="media-placeholder">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 18v-6a9 9 0 0 1 18 0v6"/>
+                <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/>
+              </svg>
+              <span>Inserir foto do produto</span>
+            </div>
           </div>
-          <!-- TODO: Colar o link real de afiliado (Shopee) -->
-          <a href="#" target="_blank" rel="noopener noreferrer" class="btn-cta" aria-label="Ver oferta de Fone Bluetooth Over-Ear (abre em nova aba)">Ver oferta</a>
+          <div class="product-body">
+            <div class="product-info">
+              <h3>Xiaomi Redmi Airdots</h3>
+              <p>Fones de ouvido sem fio Bluetooth compactos com estojo recarregável para o dia a dia.</p>
+            </div>
+            <div class="product-footer">
+              <div class="price-row">
+                <span class="price-label">Preço médio</span>
+                <span class="price-value">R$ 00,00</span>
+              </div>
+              <a href="https://s.shopee.com.br/4fysRyLC4N" target="_blank" rel="noopener noreferrer" class="btn-cta">Ver oferta na Shopee →</a>
+            </div>
+          </div>
         </article>
 
-        <article class="product-card">
-          <div>
-            <span class="product-badge">Exclusivo • TikTok Shop</span>
-            <h3>Difusor de Névoa Fria</h3>
-            <p>Efeito visual hipnótico e silencioso para compor a atmosfera do ambiente.</p>
+        <!-- Produto 3 -->
+        <article class="product-card" data-category="moto">
+          <div class="product-media">
+            <span class="product-tag">Moto • Shopee</span>
+            <div class="media-placeholder">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9"/>
+                <path d="M8 12h8"/>
+                <path d="M12 8v8"/>
+              </svg>
+              <span>Inserir foto do produto</span>
+            </div>
           </div>
-          <!-- TODO: Colar o link real de afiliado (TikTok Shop) -->
-          <a href="#" target="_blank" rel="noopener noreferrer" class="btn-cta" aria-label="Ver oferta de Difusor de Névoa Fria (abre em nova aba)">Ver oferta</a>
+          <div class="product-body">
+            <div class="product-info">
+              <h3>Fone Bluetooth para Capacete</h3>
+              <p>Kit Bluetooth 5.3 para chamadas mãos livres, com resistência à água conforme anúncio.</p>
+            </div>
+            <div class="product-footer">
+              <div class="price-row">
+                <span class="price-label">Preço médio</span>
+                <span class="price-value">R$ 00,00</span>
+              </div>
+              <a href="https://s.shopee.com.br/1qeh4oHZKA" target="_blank" rel="noopener noreferrer" class="btn-cta">Ver oferta na Shopee →</a>
+            </div>
+          </div>
         </article>
+
+        <!-- Produto 4 -->
+        <article class="product-card" data-category="audio">
+          <div class="product-media">
+            <span class="product-tag">Áudio • Shopee</span>
+            <div class="media-placeholder">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 18v-6a9 9 0 0 1 18 0v6"/>
+                <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/>
+              </svg>
+              <span>Inserir foto do produto</span>
+            </div>
+          </div>
+          <div class="product-body">
+            <div class="product-info">
+              <h3>Fone Bluetooth para Corrida e Academia</h3>
+              <p>Fone sem fio Bluetooth 5.0 com bateria de longa duração e encaixe firme para treinos.</p>
+            </div>
+            <div class="product-footer">
+              <div class="price-row">
+                <span class="price-label">Preço médio</span>
+                <span class="price-value">R$ 00,00</span>
+              </div>
+              <a href="https://s.shopee.com.br/5frPdtJpsM" target="_blank" rel="noopener noreferrer" class="btn-cta">Ver oferta na Shopee →</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Produto 5 -->
+        <article class="product-card" data-category="audio">
+          <div class="product-media">
+            <span class="product-tag">Áudio • Shopee</span>
+            <div class="media-placeholder">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 18v-6a9 9 0 0 1 18 0v6"/>
+                <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/>
+              </svg>
+              <span>Inserir foto do produto</span>
+            </div>
+          </div>
+          <div class="product-body">
+            <div class="product-info">
+              <h3>Fone Bluetooth I12 / I13 / PRO 4</h3>
+              <p>Fone de ouvido portátil sem fio Bluetooth, leve e prático para levar no bolso.</p>
+            </div>
+            <div class="product-footer">
+              <div class="price-row">
+                <span class="price-label">Preço médio</span>
+                <span class="price-value">R$ 00,00</span>
+              </div>
+              <a href="https://s.shopee.com.br/1D2tW9GDR" target="_blank" rel="noopener noreferrer" class="btn-cta">Ver oferta na Shopee →</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Dúvidas Frequentes -->
+    <section id="duvidas" aria-labelledby="heading-faq">
+      <div class="section-header">
+        <h2 id="heading-faq" class="section-title">Dúvidas rápidas</h2>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>A compra é feita diretamente neste site?</summary>
+          <p>Não. Este site funciona apenas como vitrine e curadoria. Todo o pagamento, envio e garantia acontecem diretamente dentro da Shopee.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Os preços estão sempre exatos?</summary>
+          <p>Como as lojas alteram promoções e cupons com frequência, o valor mostrado aqui serve como referência. Confira sempre o preço final no anúncio da Shopee.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Como falar com o Sylenns?</summary>
+          <p>Você pode enviar um e-mail para sylenns@gmail.com ou mandar mensagem pelos canais oficiais no Instagram e TikTok.</p>
+        </details>
       </div>
     </section>
 
     <!-- Rodapé -->
     <footer>
-      <p>© 2026 Sylenns • Contato: <a href="mailto:sylenns@gmail.com">sylenns@gmail.com</a></p>
+      <p>© 2026 Sylenns • Frequência • Sombra • Sinal</p>
+      <p>Contato: <a href="mailto:sylenns@gmail.com">sylenns@gmail.com</a></p>
     </footer>
   </main>
+
+  <script>
+    // Filtro interativo por categoria
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const productCards = document.querySelectorAll('.product-card');
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const filter = btn.dataset.filter;
+        productCards.forEach((card) => {
+          const match = filter === 'todos' || card.dataset.category === filter;
+          card.classList.toggle('hidden', !match);
+        });
+      });
+    });
+  </script>
 </body>
 </html>
