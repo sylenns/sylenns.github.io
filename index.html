@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -27,6 +27,38 @@
       --radius-md: 10px;
       --radius-sm: 8px;
       --shadow-card: 0 10px 28px rgba(0, 0, 0, 0.28);
+      --glow-left: linear-gradient(180deg, rgba(0, 242, 254, 0.35), rgba(79, 143, 166, 0.22), transparent);
+      --glow-right: linear-gradient(180deg, rgba(255, 8, 68, 0.28), rgba(118, 75, 162, 0.2), transparent);
+      --bar-left: linear-gradient(90deg, #00f2fe, #4F8FA6);
+      --bar-right: linear-gradient(90deg, #a855f7, #ff0844);
+      --bar-shadow-left: rgba(0, 242, 254, 0.45);
+      --bar-shadow-right: rgba(255, 8, 68, 0.45);
+      --player-bg: rgba(17, 19, 23, 0.9);
+      --player-border: rgba(79, 143, 166, 0.4);
+    }
+
+    :root[data-theme="light"] {
+      --bg-main: #eef2f5;
+      --bg-surface: #ffffff;
+      --bg-card: #ffffff;
+      --bg-card-hover: #f4f8fa;
+      --text-main: #17212a;
+      --text-muted: #65727d;
+      --text-soft: #46545f;
+      --accent: #397f98;
+      --accent-hover: #28677f;
+      --accent-soft: rgba(57, 127, 152, 0.12);
+      --border: rgba(23, 33, 42, 0.12);
+      --border-hover: rgba(57, 127, 152, 0.45);
+      --shadow-card: 0 10px 28px rgba(30, 50, 65, 0.10);
+      --glow-left: linear-gradient(180deg, rgba(74, 222, 128, 0.35), rgba(250, 204, 21, 0.22), transparent);
+      --glow-right: linear-gradient(180deg, rgba(251, 146, 60, 0.35), rgba(239, 68, 68, 0.18), transparent);
+      --bar-left: linear-gradient(90deg, #22c55e, #eab308);
+      --bar-right: linear-gradient(90deg, #f97316, #ef4444);
+      --bar-shadow-left: rgba(34, 197, 94, 0.35);
+      --bar-shadow-right: rgba(249, 115, 22, 0.35);
+      --player-bg: rgba(255, 255, 255, 0.92);
+      --player-border: rgba(57, 127, 152, 0.35);
     }
 
     * {
@@ -53,6 +85,78 @@
       background-repeat: no-repeat;
       line-height: 1.55;
       -webkit-font-smoothing: antialiased;
+      padding-left: 72px;
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+
+    #ambient-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.85;
+    }
+
+    /* Luzes e barras laterais */
+    .side-glow {
+      position: fixed;
+      top: 0;
+      width: 220px;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      filter: blur(90px);
+      opacity: 0.5;
+      animation: pulseLight 6s infinite alternate ease-in-out;
+    }
+
+    .side-glow.left { left: -70px; background: var(--glow-left); }
+    .side-glow.right { right: -70px; background: var(--glow-right); animation-delay: -3s; }
+
+    @keyframes pulseLight {
+      0% { opacity: 0.25; transform: scaleY(0.95); }
+      100% { opacity: 0.6; transform: scaleY(1.05); }
+    }
+
+    .side-bars {
+      position: fixed;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .side-bars.left { left: 8px; align-items: flex-start; }
+    .side-bars.right { right: 10px; align-items: flex-end; }
+
+    .bar {
+      height: 4px;
+      border-radius: 4px;
+      background: var(--bar-left);
+      box-shadow: 0 0 10px var(--bar-shadow-left);
+      animation: waveBar 1.8s infinite ease-in-out alternate;
+    }
+
+    .side-bars.right .bar {
+      background: var(--bar-right);
+      box-shadow: 0 0 10px var(--bar-shadow-right);
+    }
+
+    .bar:nth-child(1) { width: 22px; animation-delay: 0.1s; }
+    .bar:nth-child(2) { width: 38px; animation-delay: 0.4s; }
+    .bar:nth-child(3) { width: 28px; animation-delay: 0.2s; }
+    .bar:nth-child(4) { width: 46px; animation-delay: 0.6s; }
+    .bar:nth-child(5) { width: 20px; animation-delay: 0.3s; }
+    .bar:nth-child(6) { width: 34px; animation-delay: 0.5s; }
+
+    @keyframes waveBar {
+      0% { transform: scaleX(0.45); opacity: 0.5; }
+      100% { transform: scaleX(1.25); opacity: 1; }
     }
 
     /* Barra de navegação fixa */
@@ -65,6 +169,10 @@
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
+    }
+
+    :root[data-theme="light"] .topbar {
+      background: rgba(238, 242, 245, 0.88);
     }
 
     .topbar-inner {
@@ -116,7 +224,129 @@
       color: var(--text-main);
     }
 
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--bg-card);
+      color: var(--text-main);
+      font: inherit;
+      font-size: 0.78rem;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.2s, border-color 0.2s, transform 0.2s;
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    /* Player vertical no canto superior esquerdo */
+    .music-player {
+      position: fixed;
+      top: 74px;
+      left: 14px;
+      z-index: 60;
+      width: 50px;
+      padding: 12px 8px;
+      border-radius: 26px;
+      background: var(--player-bg);
+      border: 1px solid var(--player-border);
+      backdrop-filter: blur(14px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .btn-control {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: none;
+      background: var(--accent);
+      color: #0B0C0E;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    :root[data-theme="light"] .btn-control {
+      color: #ffffff;
+    }
+
+    .btn-control:hover {
+      background: var(--accent-hover);
+      transform: scale(1.06);
+    }
+
+    .track-info {
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      max-height: 118px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-size: 0.72rem;
+      color: var(--text-soft);
+      letter-spacing: 0.06em;
+    }
+
+    .volume-container {
+      display: flex;
+      flex-direction: column-reverse;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .volume-icon {
+      background: none;
+      border: none;
+      color: var(--accent-hover);
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+
+    .volume-slider-wrapper {
+      height: 74px;
+      width: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .music-player input[type="range"] {
+      -webkit-appearance: none;
+      width: 70px;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(128, 128, 128, 0.35);
+      transform: rotate(-90deg);
+      cursor: pointer;
+    }
+
+    .music-player input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: var(--accent-hover);
+      cursor: pointer;
+    }
+
     .container {
+      position: relative;
+      z-index: 1;
       width: 100%;
       max-width: 960px;
       padding: 40px 20px 64px;
@@ -236,7 +466,6 @@
       transform: translateY(-1px);
     }
 
-    /* Títulos de seção */
     .section-header {
       margin-bottom: 18px;
     }
@@ -265,7 +494,6 @@
       margin-top: 6px;
     }
 
-    /* Seção Como Funciona */
     .steps-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -323,7 +551,6 @@
       font-size: 0.83rem;
     }
 
-    /* Canais Oficiais */
     .links-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
@@ -357,15 +584,8 @@
       min-width: 0;
     }
 
-    .btn-link strong {
-      font-size: 0.96rem;
-      font-weight: 500;
-    }
-
-    .btn-link span {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-    }
+    .btn-link strong { font-size: 0.96rem; font-weight: 500; }
+    .btn-link span { font-size: 0.8rem; color: var(--text-muted); }
 
     .btn-link .arrow {
       color: var(--accent);
@@ -379,7 +599,6 @@
       color: var(--accent-hover);
     }
 
-    /* Filtros de categoria */
     .filter-bar {
       display: flex;
       flex-wrap: wrap;
@@ -413,7 +632,6 @@
       font-weight: 600;
     }
 
-    /* Grid de Produtos */
     .products-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
@@ -457,29 +675,6 @@
       transform: scale(1.04);
     }
 
-    .media-placeholder {
-      width: 100%;
-      height: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      color: var(--text-muted);
-      font-size: 0.78rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      padding: 16px;
-      text-align: center;
-    }
-
-    .media-placeholder svg {
-      width: 34px;
-      height: 34px;
-      stroke: var(--accent);
-      opacity: 0.85;
-    }
-
     .product-tag {
       position: absolute;
       top: 10px;
@@ -494,6 +689,17 @@
       font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 0.1em;
+    }
+
+    :root[data-theme="light"] .product-tag {
+      background: rgba(255, 255, 255, 0.9);
+      color: #28677f;
+    }
+
+    :root[data-theme="light"] .btn-primary,
+    :root[data-theme="light"] .filter-btn.active,
+    :root[data-theme="light"] .btn-cta {
+      color: #ffffff;
     }
 
     .product-body {
@@ -547,14 +753,6 @@
       letter-spacing: 0.02em;
     }
 
-    .price-old {
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      text-decoration: line-through;
-      margin-right: 6px;
-      font-weight: 400;
-    }
-
     .btn-cta {
       display: inline-flex;
       align-items: center;
@@ -577,7 +775,6 @@
       transform: translateY(-1px);
     }
 
-    /* FAQ Rápido */
     .faq-list {
       display: flex;
       flex-direction: column;
@@ -608,20 +805,9 @@
       gap: 12px;
     }
 
-    details.faq-item summary::-webkit-details-marker {
-      display: none;
-    }
-
-    details.faq-item summary::after {
-      content: "+";
-      color: var(--accent-hover);
-      font-size: 1.1rem;
-      font-weight: 500;
-    }
-
-    details.faq-item[open] summary::after {
-      content: "−";
-    }
+    details.faq-item summary::-webkit-details-marker { display: none; }
+    details.faq-item summary::after { content: "+"; color: var(--accent-hover); font-size: 1.1rem; font-weight: 500; }
+    details.faq-item[open] summary::after { content: "−"; }
 
     details.faq-item p {
       margin-top: 10px;
@@ -629,7 +815,6 @@
       color: var(--text-muted);
     }
 
-    /* Foco acessível */
     a:focus-visible,
     button:focus-visible,
     summary:focus-visible {
@@ -637,7 +822,6 @@
       outline-offset: 2px;
     }
 
-    /* Rodapé */
     footer {
       text-align: center;
       color: var(--text-muted);
@@ -653,79 +837,61 @@
       color: var(--text-main);
       text-decoration: none;
       border-bottom: 1px solid rgba(79, 143, 166, 0.45);
-      transition: color 0.2s ease, border-color 0.2s ease;
     }
 
-    footer a:hover {
-      color: var(--accent-hover);
-      border-bottom-color: var(--accent-hover);
-    }
-
-    /* Ocultar itens filtrados */
-    .product-card.hidden {
-      display: none;
-    }
+    .product-card.hidden { display: none; }
 
     @media (max-width: 540px) {
-      .nav-links {
-        display: none;
-      }
-
-      h1 {
-        font-size: 1.75rem;
-      }
-
-      .container {
-        padding: 28px 16px 48px;
-        gap: 36px;
-      }
+      .nav-links { display: none; }
+      .topbar-inner { padding: 10px 14px; }
+      .theme-toggle { padding: 7px 10px; font-size: 0.72rem; }
+      .side-bars { display: none; }
+      body { padding-left: 58px; }
+      .music-player { left: 8px; width: 44px; }
+      h1 { font-size: 1.75rem; }
+      .container { padding: 28px 14px 48px; gap: 36px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      *,
-      *::before,
-      *::after {
+      *, *::before, *::after {
         transition-duration: 0.01ms !important;
         animation-duration: 0.01ms !important;
         scroll-behavior: auto !important;
       }
+      #ambient-canvas { display: none; }
     }
-
-    :root[data-theme="light"] {
-      --bg-main:#eef2f5; --bg-surface:#fff; --bg-card:#fff; --bg-card-hover:#f4f8fa;
-      --text-main:#17212a; --text-muted:#65727d; --text-soft:#46545f;
-      --accent:#397f98; --accent-hover:#28677f; --accent-soft:rgba(57,127,152,.12);
-      --border:rgba(23,33,42,.12); --border-hover:rgba(57,127,152,.45);
-      --shadow-card:0 10px 28px rgba(30,50,65,.10);
-    }
-    :root[data-theme="light"] .topbar { background:rgba(238,242,245,.88); }
-    :root[data-theme="light"] .product-tag { background:rgba(255,255,255,.9); color:#28677f; }
-    :root[data-theme="light"] .btn-primary,
-    :root[data-theme="light"] .filter-btn.active,
-    :root[data-theme="light"] .btn-cta { color:#fff; }
-
-    #ambient-canvas { position:fixed; inset:0; width:100%; height:100%; z-index:0; pointer-events:none; opacity:.7; }
-    .topbar, main { position:relative; z-index:1; }
-    .theme-toggle {
-      display:inline-flex; align-items:center; justify-content:center; gap:8px;
-      padding:8px 12px; border:1px solid var(--border); border-radius:999px;
-      background:var(--bg-card); color:var(--text-main); font:inherit;
-      font-size:.78rem; cursor:pointer; white-space:nowrap;
-      transition:background-color .2s,border-color .2s,transform .2s;
-    }
-    .theme-toggle:hover { border-color:var(--accent); transform:translateY(-1px); }
-    .theme-toggle:focus-visible { outline:2px solid var(--accent-hover); outline-offset:3px; }
-    @media(max-width:540px) {
-      .topbar-inner { padding:10px 14px; }
-      .theme-toggle { padding:7px 10px; font-size:.72rem; }
-    }
-    @media(prefers-reduced-motion:reduce) { #ambient-canvas { display:none; } }
-
   </style>
 </head>
 <body>
   <canvas id="ambient-canvas" aria-hidden="true"></canvas>
-  <!-- Navegação superior -->
+  <div class="side-glow left" aria-hidden="true"></div>
+  <div class="side-glow right" aria-hidden="true"></div>
+
+  <div class="side-bars left" aria-hidden="true">
+    <div class="bar"></div><div class="bar"></div><div class="bar"></div>
+    <div class="bar"></div><div class="bar"></div><div class="bar"></div>
+  </div>
+  <div class="side-bars right" aria-hidden="true">
+    <div class="bar"></div><div class="bar"></div><div class="bar"></div>
+    <div class="bar"></div><div class="bar"></div><div class="bar"></div>
+  </div>
+
+  <!-- Player vertical no canto superior esquerdo -->
+  <aside class="music-player" aria-label="Player de música">
+    <button id="play-pause-btn" class="btn-control" type="button" title="Tocar / Pausar">▶</button>
+    <span class="track-info" title="Rainy City Dreams">Rainy City Dreams</span>
+    <div class="volume-container">
+      <button id="mute-btn" class="volume-icon" type="button" title="Silenciar">🔊</button>
+      <div class="volume-slider-wrapper">
+        <input type="range" id="volume-slider" min="0" max="1" step="0.01" value="0.5" aria-label="Volume" />
+      </div>
+    </div>
+  </aside>
+
+  <audio id="bg-music" loop preload="metadata">
+    <source src="Rainy_City_Dreams_320kbps_44100Hz.mp3" type="audio/mpeg" />
+  </audio>
+
   <nav class="topbar" aria-label="Navegação principal">
     <div class="topbar-inner">
       <a href="#topo" class="brand-mini">
@@ -743,7 +909,6 @@
   </nav>
 
   <main id="topo" class="container">
-    <!-- Cabeçalho -->
     <header>
       <div class="logo-circle">
         <img src="logo.jpeg" alt="Logo Sylenns" onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=&quot;font-size:1.5rem;letter-spacing:0.1em;color:#62aac4;font-weight:600;&quot;>S</span>';">
@@ -757,7 +922,6 @@
       </div>
     </header>
 
-    <!-- Seção Como Funciona -->
     <section id="como-funciona" aria-labelledby="heading-como">
       <div class="section-header">
         <h2 id="heading-como" class="section-title">Como funciona</h2>
@@ -785,14 +949,12 @@
       </div>
     </section>
 
-    <!-- Links principais -->
     <section id="canais" aria-labelledby="heading-canais">
       <div class="section-header">
         <h2 id="heading-canais" class="section-title">Canais Oficiais</h2>
         <p class="section-subtitle">Acompanhe as frequências, vídeos e atualizações do Sylenns.</p>
       </div>
       <nav class="links-grid" aria-label="Canais oficiais Sylenns">
-        <!-- TODO: Substituir pela URL pública de artista ou playlist do Sylenns no Spotify -->
         <a href="https://open.spotify.com/" target="_blank" rel="noopener noreferrer" class="btn-link">
           <div class="btn-info">
             <strong>Ouvir no Spotify</strong>
@@ -827,33 +989,24 @@
       </nav>
     </section>
 
-    <!-- Seção Achados & Seleções -->
     <section id="achados" aria-labelledby="heading-achados">
       <div class="section-header">
         <h2 id="heading-achados" class="section-title">Achados &amp; Seleções</h2>
-        <p class="section-subtitle">Produtos selecionados com espaço para imagem real e preço atualizado. Dica: edite o src da imagem e o valor diretamente no código.</p>
+        <p class="section-subtitle">Produtos selecionados com imagem e preço de referência. Dica: edite o valor diretamente no código sempre que quiser atualizar.</p>
       </div>
 
-      <!-- Filtros por categoria -->
       <div class="filter-bar" role="group" aria-label="Filtrar produtos por categoria">
-        <button class="filter-btn active" data-filter="todos">Todos</button>
-        <button class="filter-btn" data-filter="audio">Áudio</button>
-        <button class="filter-btn" data-filter="ferramentas">Ferramentas</button>
-        <button class="filter-btn" data-filter="moto">Moto</button>
+        <button class="filter-btn active" data-filter="todos" type="button">Todos</button>
+        <button class="filter-btn" data-filter="audio" type="button">Áudio</button>
+        <button class="filter-btn" data-filter="ferramentas" type="button">Ferramentas</button>
+        <button class="filter-btn" data-filter="moto" type="button">Moto</button>
       </div>
 
       <div class="products-grid" id="products-grid">
-        <!-- Produto 1 -->
         <article class="product-card" data-category="ferramentas">
           <div class="product-media">
             <span class="product-tag">Ferramentas • Shopee</span>
-            <!-- Para usar foto real, troque a div.media-placeholder por: <img src="imagens/soquete.jpg" alt="Jogo de Soquete 40 Peças"> -->
-            <div class="media-placeholder">
-              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
-              </svg>
-              <span>Inserir foto do produto</span>
-            </div>
+            <img src="download.png" alt="Kit 46 peças de ferramentas multifuncionais com maleta vermelha e chave catraca">
           </div>
           <div class="product-body">
             <div class="product-info">
@@ -870,17 +1023,10 @@
           </div>
         </article>
 
-        <!-- Produto 2 -->
         <article class="product-card" data-category="audio">
           <div class="product-media">
             <span class="product-tag">Áudio • Shopee</span>
-            <div class="media-placeholder">
-              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M3 18v-6a9 9 0 0 1 18 0v6"/>
-                <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/>
-              </svg>
-              <span>Inserir foto do produto</span>
-            </div>
+            <img src="image_45e7d8.png" alt="Fones de ouvido sem fio pretos RS-27 com estojo de carregamento">
           </div>
           <div class="product-body">
             <div class="product-info">
@@ -897,18 +1043,10 @@
           </div>
         </article>
 
-        <!-- Produto 3 -->
         <article class="product-card" data-category="moto">
           <div class="product-media">
             <span class="product-tag">Moto • Shopee</span>
-            <div class="media-placeholder">
-              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="9"/>
-                <path d="M8 12h8"/>
-                <path d="M12 8v8"/>
-              </svg>
-              <span>Inserir foto do produto</span>
-            </div>
+            <img src="image_471941.png" alt="Intercomunicador Bluetooth para capacete IPX6 à prova d'água com LED RGB">
           </div>
           <div class="product-body">
             <div class="product-info">
@@ -925,17 +1063,10 @@
           </div>
         </article>
 
-        <!-- Produto 4 -->
         <article class="product-card" data-category="audio">
           <div class="product-media">
             <span class="product-tag">Áudio • Shopee</span>
-            <div class="media-placeholder">
-              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M3 18v-6a9 9 0 0 1 18 0v6"/>
-                <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/>
-              </svg>
-              <span>Inserir foto do produto</span>
-            </div>
+            <img src="image_47955f.png" alt="Headphone sem fio Fone BT 510 com até 40 horas de bateria">
           </div>
           <div class="product-body">
             <div class="product-info">
@@ -952,17 +1083,10 @@
           </div>
         </article>
 
-        <!-- Produto 5 -->
         <article class="product-card" data-category="audio">
           <div class="product-media">
             <span class="product-tag">Áudio • Shopee</span>
-            <div class="media-placeholder">
-              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M3 18v-6a9 9 0 0 1 18 0v6"/>
-                <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/>
-              </svg>
-              <span>Inserir foto do produto</span>
-            </div>
+            <img src="image_47f9a3.png" alt="Fones de ouvido sem fio brancos com estojo carregador">
           </div>
           <div class="product-body">
             <div class="product-info">
@@ -981,7 +1105,6 @@
       </div>
     </section>
 
-    <!-- Dúvidas Frequentes -->
     <section id="duvidas" aria-labelledby="heading-faq">
       <div class="section-header">
         <h2 id="heading-faq" class="section-title">Dúvidas rápidas</h2>
@@ -1002,7 +1125,6 @@
       </div>
     </section>
 
-    <!-- Rodapé -->
     <footer>
       <p>© 2026 Sylenns • Frequência • Sombra • Sinal</p>
       <p>Contato: <a href="mailto:sylenns@gmail.com">sylenns@gmail.com</a></p>
@@ -1010,8 +1132,7 @@
   </main>
 
   <script>
-
-    // Alternância de tema com preferência salva no navegador.
+    // Tema claro / escuro
     const themeToggle = document.getElementById('theme-toggle');
     function applyTheme(theme) {
       document.documentElement.dataset.theme = theme;
@@ -1027,59 +1148,197 @@
       localStorage.setItem('sylenns-theme', next);
     });
 
-    // Animação leve de fumaça abstrata e partículas, sem arquivos externos.
+    // Player de música vertical
+    const audio = document.getElementById('bg-music');
+    const playPauseBtn = document.getElementById('play-pause-btn');
+    const muteBtn = document.getElementById('mute-btn');
+    const volumeSlider = document.getElementById('volume-slider');
+
+    audio.volume = Number(volumeSlider.value);
+
+    function syncPlayIcon() {
+      playPauseBtn.textContent = audio.paused ? '▶' : '⏸';
+    }
+
+    function syncVolumeIcon() {
+      if (audio.muted || audio.volume === 0) {
+        muteBtn.textContent = '🔇';
+      } else {
+        muteBtn.textContent = audio.volume < 0.5 ? '🔉' : '🔊';
+      }
+    }
+
+    playPauseBtn.addEventListener('click', () => {
+      if (audio.paused) {
+        audio.play().then(syncPlayIcon).catch(() => {});
+      } else {
+        audio.pause();
+        syncPlayIcon();
+      }
+    });
+
+    volumeSlider.addEventListener('input', (e) => {
+      audio.volume = Number(e.target.value);
+      audio.muted = audio.volume === 0;
+      syncVolumeIcon();
+    });
+
+    muteBtn.addEventListener('click', () => {
+      audio.muted = !audio.muted;
+      syncVolumeIcon();
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      audio.play().then(syncPlayIcon).catch(syncPlayIcon);
+    });
+
+    const unlockAudio = () => {
+      if (audio.paused) {
+        audio.play().then(syncPlayIcon).catch(() => {});
+      }
+      document.removeEventListener('pointerdown', unlockAudio);
+      document.removeEventListener('keydown', unlockAudio);
+    };
+    document.addEventListener('pointerdown', unlockAudio, { once: true });
+    document.addEventListener('keydown', unlockAudio, { once: true });
+
+    // Fundo animado: fumaça + chuva no escuro / folhas caindo no claro
     (() => {
       const canvas = document.getElementById('ambient-canvas');
       const ctx = canvas.getContext('2d');
       if (!ctx || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      let w=0, h=0, frame=0, particles=[], clouds=[];
-      const count=Math.min(70, Math.max(30, Math.floor(innerWidth/20)));
+
+      let w = 0, h = 0, particles = [], clouds = [], drops = [], leaves = [];
+      const leafColors = ['#4ade80', '#22c55e', '#facc15', '#fb923c', '#f97316'];
+
       function resize() {
-        const d=Math.min(devicePixelRatio||1,1.6);
-        w=innerWidth; h=innerHeight; canvas.width=w*d; canvas.height=h*d;
-        ctx.setTransform(d,0,0,d,0,0);
-        particles=Array.from({length:count},()=>({x:Math.random()*w,y:Math.random()*h,r:.4+Math.random()*1.4,
-          v:.08+Math.random()*.2,dx:(Math.random()-.5)*.22,a:.12+Math.random()*.28}));
-        clouds=Array.from({length:7},(_,i)=>({x:w*(.1+Math.random()*.8),y:h*(.1+Math.random()*.8),
-          r:Math.min(w,h)*(.14+Math.random()*.13),p:i*1.6,s:.001+Math.random()*.0015}));
+        const d = Math.min(devicePixelRatio || 1, 1.6);
+        w = innerWidth;
+        h = innerHeight;
+        canvas.width = w * d;
+        canvas.height = h * d;
+        ctx.setTransform(d, 0, 0, d, 0, 0);
+
+        const count = Math.min(60, Math.max(25, Math.floor(w / 24)));
+        particles = Array.from({ length: count }, () => ({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          r: 0.4 + Math.random() * 1.3,
+          v: 0.08 + Math.random() * 0.2,
+          dx: (Math.random() - 0.5) * 0.22,
+          a: 0.12 + Math.random() * 0.25
+        }));
+
+        clouds = Array.from({ length: 6 }, (_, i) => ({
+          x: w * (0.1 + Math.random() * 0.8),
+          y: h * (0.1 + Math.random() * 0.8),
+          r: Math.min(w, h) * (0.14 + Math.random() * 0.12),
+          p: i * 1.6,
+          s: 0.001 + Math.random() * 0.0014
+        }));
+
+        drops = Array.from({ length: 85 }, () => {
+          const x = Math.random() * w;
+          return {
+            x,
+            y: Math.random() * h,
+            len: 10 + Math.random() * 18,
+            speed: 4 + Math.random() * 4.5,
+            opacity: 0.1 + Math.random() * 0.28,
+            rgb: x < w / 2 ? '0, 242, 254' : '92, 160, 184'
+          };
+        });
+
+        leaves = Array.from({ length: 42 }, () => ({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          size: 7 + Math.random() * 9,
+          speedY: 0.8 + Math.random() * 1.3,
+          speedX: (Math.random() - 0.5) * 0.7,
+          angle: Math.random() * Math.PI * 2,
+          spin: (Math.random() - 0.5) * 0.035,
+          sway: Math.random() * Math.PI * 2,
+          color: leafColors[Math.floor(Math.random() * leafColors.length)],
+          opacity: 0.45 + Math.random() * 0.45
+        }));
       }
-      function draw() {
-        frame++; ctx.clearRect(0,0,w,h);
-        const light=document.documentElement.dataset.theme==='light';
-        const rgb=light?'65,123,145':'92,160,184';
-        clouds.forEach(c=>{
-          c.p+=c.s; const x=c.x+Math.sin(c.p)*42, y=c.y+Math.cos(c.p*.8)*22;
-          const g=ctx.createRadialGradient(x,y,0,x,y,c.r);
-          g.addColorStop(0,`rgba(${rgb},${light?.035:.055})`);
-          g.addColorStop(.5,`rgba(${rgb},${light?.018:.025})`);
-          g.addColorStop(1,`rgba(${rgb},0)`);
-          ctx.fillStyle=g; ctx.beginPath(); ctx.arc(x,y,c.r,0,Math.PI*2); ctx.fill();
+
+      function draw(time = 0) {
+        ctx.clearRect(0, 0, w, h);
+        const light = document.documentElement.dataset.theme === 'light';
+        const rgb = light ? '65,123,145' : '92,160,184';
+
+        clouds.forEach((c) => {
+          c.p += c.s;
+          const x = c.x + Math.sin(c.p) * 40;
+          const y = c.y + Math.cos(c.p * 0.8) * 20;
+          const g = ctx.createRadialGradient(x, y, 0, x, y, c.r);
+          g.addColorStop(0, `rgba(${rgb},${light ? 0.03 : 0.05})`);
+          g.addColorStop(1, `rgba(${rgb},0)`);
+          ctx.fillStyle = g;
+          ctx.beginPath();
+          ctx.arc(x, y, c.r, 0, Math.PI * 2);
+          ctx.fill();
         });
-        particles.forEach(p=>{
-          p.y-=p.v; p.x+=p.dx+Math.sin(frame*.006+p.y*.01)*.1;
-          if(p.y< -5){p.y=h+5;p.x=Math.random()*w;}
-          if(p.x< -5)p.x=w+5; if(p.x>w+5)p.x=-5;
-          ctx.fillStyle=`rgba(${rgb},${p.a*(light?.7:1)})`;
-          ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();
+
+        if (light) {
+          leaves.forEach((leaf) => {
+            ctx.save();
+            ctx.translate(leaf.x, leaf.y);
+            ctx.rotate(leaf.angle);
+            ctx.globalAlpha = leaf.opacity;
+            ctx.fillStyle = leaf.color;
+            ctx.beginPath();
+            ctx.ellipse(0, 0, leaf.size, leaf.size * 0.46, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+
+            leaf.y += leaf.speedY;
+            leaf.x += leaf.speedX + Math.sin(time * 0.001 + leaf.sway) * 0.55;
+            leaf.angle += leaf.spin;
+            if (leaf.y > h + 20) { leaf.y = -20; leaf.x = Math.random() * w; }
+          });
+        } else {
+          drops.forEach((drop) => {
+            ctx.beginPath();
+            ctx.moveTo(drop.x, drop.y);
+            ctx.lineTo(drop.x, drop.y + drop.len);
+            ctx.strokeStyle = `rgba(${drop.rgb},${drop.opacity})`;
+            ctx.lineWidth = 1.2;
+            ctx.stroke();
+            drop.y += drop.speed;
+            if (drop.y > h) { drop.y = -drop.len; drop.x = Math.random() * w; }
+          });
+        }
+
+        particles.forEach((p) => {
+          p.y -= p.v;
+          p.x += p.dx + Math.sin(time * 0.001 + p.y * 0.01) * 0.1;
+          if (p.y < -5) { p.y = h + 5; p.x = Math.random() * w; }
+          ctx.fillStyle = `rgba(${rgb},${p.a * (light ? 0.65 : 1)})`;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fill();
         });
+
         requestAnimationFrame(draw);
       }
-      resize(); addEventListener('resize',resize,{passive:true}); draw();
+
+      resize();
+      addEventListener('resize', resize, { passive: true });
+      requestAnimationFrame(draw);
     })();
 
-    // Filtro interativo por categoria
+    // Filtro por categoria
     const filterButtons = document.querySelectorAll('.filter-btn');
     const productCards = document.querySelectorAll('.product-card');
-
     filterButtons.forEach((btn) => {
       btn.addEventListener('click', () => {
         filterButtons.forEach((b) => b.classList.remove('active'));
         btn.classList.add('active');
-
         const filter = btn.dataset.filter;
         productCards.forEach((card) => {
-          const match = filter === 'todos' || card.dataset.category === filter;
-          card.classList.toggle('hidden', !match);
+          card.classList.toggle('hidden', filter !== 'todos' && card.dataset.category !== filter);
         });
       });
     });
