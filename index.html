@@ -690,9 +690,41 @@
         scroll-behavior: auto !important;
       }
     }
+
+    :root[data-theme="light"] {
+      --bg-main:#eef2f5; --bg-surface:#fff; --bg-card:#fff; --bg-card-hover:#f4f8fa;
+      --text-main:#17212a; --text-muted:#65727d; --text-soft:#46545f;
+      --accent:#397f98; --accent-hover:#28677f; --accent-soft:rgba(57,127,152,.12);
+      --border:rgba(23,33,42,.12); --border-hover:rgba(57,127,152,.45);
+      --shadow-card:0 10px 28px rgba(30,50,65,.10);
+    }
+    :root[data-theme="light"] .topbar { background:rgba(238,242,245,.88); }
+    :root[data-theme="light"] .product-tag { background:rgba(255,255,255,.9); color:#28677f; }
+    :root[data-theme="light"] .btn-primary,
+    :root[data-theme="light"] .filter-btn.active,
+    :root[data-theme="light"] .btn-cta { color:#fff; }
+
+    #ambient-canvas { position:fixed; inset:0; width:100%; height:100%; z-index:0; pointer-events:none; opacity:.7; }
+    .topbar, main { position:relative; z-index:1; }
+    .theme-toggle {
+      display:inline-flex; align-items:center; justify-content:center; gap:8px;
+      padding:8px 12px; border:1px solid var(--border); border-radius:999px;
+      background:var(--bg-card); color:var(--text-main); font:inherit;
+      font-size:.78rem; cursor:pointer; white-space:nowrap;
+      transition:background-color .2s,border-color .2s,transform .2s;
+    }
+    .theme-toggle:hover { border-color:var(--accent); transform:translateY(-1px); }
+    .theme-toggle:focus-visible { outline:2px solid var(--accent-hover); outline-offset:3px; }
+    @media(max-width:540px) {
+      .topbar-inner { padding:10px 14px; }
+      .theme-toggle { padding:7px 10px; font-size:.72rem; }
+    }
+    @media(prefers-reduced-motion:reduce) { #ambient-canvas { display:none; } }
+
   </style>
 </head>
 <body>
+  <canvas id="ambient-canvas" aria-hidden="true"></canvas>
   <!-- Navegação superior -->
   <nav class="topbar" aria-label="Navegação principal">
     <div class="topbar-inner">
@@ -706,6 +738,7 @@
         <a href="#achados">Achados</a>
         <a href="#duvidas">Dúvidas</a>
       </div>
+      <button class="theme-toggle" id="theme-toggle" type="button">☀️ <span>Modo claro</span></button>
     </div>
   </nav>
 
@@ -977,6 +1010,63 @@
   </main>
 
   <script>
+
+    // Alternância de tema com preferência salva no navegador.
+    const themeToggle = document.getElementById('theme-toggle');
+    function applyTheme(theme) {
+      document.documentElement.dataset.theme = theme;
+      const dark = theme === 'dark';
+      themeToggle.innerHTML = dark ? '☀️ <span>Modo claro</span>' : '🌙 <span>Modo escuro</span>';
+      themeToggle.setAttribute('aria-label', dark ? 'Ativar modo claro' : 'Ativar modo escuro');
+      document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#0B0C0E' : '#EEF2F5');
+    }
+    applyTheme(localStorage.getItem('sylenns-theme') === 'light' ? 'light' : 'dark');
+    themeToggle.addEventListener('click', () => {
+      const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      applyTheme(next);
+      localStorage.setItem('sylenns-theme', next);
+    });
+
+    // Animação leve de fumaça abstrata e partículas, sem arquivos externos.
+    (() => {
+      const canvas = document.getElementById('ambient-canvas');
+      const ctx = canvas.getContext('2d');
+      if (!ctx || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      let w=0, h=0, frame=0, particles=[], clouds=[];
+      const count=Math.min(70, Math.max(30, Math.floor(innerWidth/20)));
+      function resize() {
+        const d=Math.min(devicePixelRatio||1,1.6);
+        w=innerWidth; h=innerHeight; canvas.width=w*d; canvas.height=h*d;
+        ctx.setTransform(d,0,0,d,0,0);
+        particles=Array.from({length:count},()=>({x:Math.random()*w,y:Math.random()*h,r:.4+Math.random()*1.4,
+          v:.08+Math.random()*.2,dx:(Math.random()-.5)*.22,a:.12+Math.random()*.28}));
+        clouds=Array.from({length:7},(_,i)=>({x:w*(.1+Math.random()*.8),y:h*(.1+Math.random()*.8),
+          r:Math.min(w,h)*(.14+Math.random()*.13),p:i*1.6,s:.001+Math.random()*.0015}));
+      }
+      function draw() {
+        frame++; ctx.clearRect(0,0,w,h);
+        const light=document.documentElement.dataset.theme==='light';
+        const rgb=light?'65,123,145':'92,160,184';
+        clouds.forEach(c=>{
+          c.p+=c.s; const x=c.x+Math.sin(c.p)*42, y=c.y+Math.cos(c.p*.8)*22;
+          const g=ctx.createRadialGradient(x,y,0,x,y,c.r);
+          g.addColorStop(0,`rgba(${rgb},${light?.035:.055})`);
+          g.addColorStop(.5,`rgba(${rgb},${light?.018:.025})`);
+          g.addColorStop(1,`rgba(${rgb},0)`);
+          ctx.fillStyle=g; ctx.beginPath(); ctx.arc(x,y,c.r,0,Math.PI*2); ctx.fill();
+        });
+        particles.forEach(p=>{
+          p.y-=p.v; p.x+=p.dx+Math.sin(frame*.006+p.y*.01)*.1;
+          if(p.y< -5){p.y=h+5;p.x=Math.random()*w;}
+          if(p.x< -5)p.x=w+5; if(p.x>w+5)p.x=-5;
+          ctx.fillStyle=`rgba(${rgb},${p.a*(light?.7:1)})`;
+          ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();
+        });
+        requestAnimationFrame(draw);
+      }
+      resize(); addEventListener('resize',resize,{passive:true}); draw();
+    })();
+
     // Filtro interativo por categoria
     const filterButtons = document.querySelectorAll('.filter-btn');
     const productCards = document.querySelectorAll('.product-card');
