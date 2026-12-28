@@ -599,11 +599,21 @@
       color: var(--accent-hover);
     }
 
+    /* Abas / Filtros */
+    .filter-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      display: block;
+    }
+
     .filter-bar {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 18px;
+      margin-bottom: 14px;
     }
 
     .filter-btn {
@@ -636,6 +646,7 @@
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
       gap: 18px;
+      margin-top: 10px;
     }
 
     .product-card {
@@ -661,6 +672,13 @@
       background: linear-gradient(135deg, #12161c 0%, #1d2630 100%);
       overflow: hidden;
       border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
     }
 
     .product-media img {
@@ -931,21 +949,21 @@
         <article class="step-card">
           <div class="step-number">01</div>
           <h3>Explore a curadoria</h3>
-          <p>Reunimos aqui os links oficiais do projeto Sylenns e uma seleção enxuta de produtos úteis e custo-benefício encontrados na Shopee.</p>
+          <p>Reunimos aqui os links oficiais do projeto Sylenns e uma seleção enxuta de produtos úteis e custo-benefício encontrados na Shopee, no AliExpress e no Mercado Livre.</p>
         </article>
         <article class="step-card">
           <div class="step-number">02</div>
-          <h3>Filtre e compare</h3>
-          <p>Use os filtros por categoria abaixo para encontrar rapidamente áudio, ferramentas ou acessórios de moto, conferindo fotos, descrição e faixa de preço.</p>
+          <h3>Filtre por loja e categoria</h3>
+          <p>Use os filtros abaixo para separar por loja (Shopee, AliExpress ou Mercado Livre) e por categoria (áudio, ferramentas, moto, acessórios ou cuidados).</p>
         </article>
         <article class="step-card">
           <div class="step-number">03</div>
           <h3>Compra segura na loja</h3>
-          <p>Ao clicar em “Ver oferta na Shopee”, você é direcionado diretamente ao anúncio oficial na plataforma, onde confirma valor atual, frete e avaliações.</p>
+          <p>Ao clicar em “Ver oferta”, você é direcionado diretamente ao anúncio oficial na plataforma, onde confirma valor atual, frete e avaliações.</p>
         </article>
       </div>
       <div class="transparency-note">
-        <strong>Aviso de transparência:</strong> Os preços exibidos nesta vitrine são referências e podem variar conforme promoções, cupons e estoque da Shopee. Os links podem ser links de afiliado — você não paga nada a mais por isso.
+        <strong>Aviso de transparência:</strong> Os preços exibidos nesta vitrine são referências e podem variar conforme promoções, cupons e estoque das lojas. Os links podem ser links de afiliado — você não paga nada a mais por isso.
       </div>
     </section>
 
@@ -992,18 +1010,32 @@
     <section id="achados" aria-labelledby="heading-achados">
       <div class="section-header">
         <h2 id="heading-achados" class="section-title">Achados &amp; Seleções</h2>
-        <p class="section-subtitle">Produtos selecionados com imagem e preço de referência. Dica: edite o valor diretamente no código sempre que quiser atualizar.</p>
+        <p class="section-subtitle">Produtos separados por loja afiliada (Shopee, AliExpress e Mercado Livre) e por categoria.</p>
       </div>
 
+      <!-- Filtro por Loja -->
+      <span class="filter-label">Filtrar por loja</span>
+      <div class="filter-bar" role="group" aria-label="Filtrar produtos por loja">
+        <button class="filter-btn active" data-store="todas" type="button">Todas as lojas</button>
+        <button class="filter-btn" data-store="shopee" type="button">Shopee</button>
+        <button class="filter-btn" data-store="aliexpress" type="button">AliExpress</button>
+        <button class="filter-btn" data-store="mercadolivre" type="button">Mercado Livre</button>
+      </div>
+
+      <!-- Filtro por Categoria -->
+      <span class="filter-label">Filtrar por categoria</span>
       <div class="filter-bar" role="group" aria-label="Filtrar produtos por categoria">
         <button class="filter-btn active" data-filter="todos" type="button">Todos</button>
         <button class="filter-btn" data-filter="audio" type="button">Áudio</button>
         <button class="filter-btn" data-filter="ferramentas" type="button">Ferramentas</button>
         <button class="filter-btn" data-filter="moto" type="button">Moto</button>
+        <button class="filter-btn" data-filter="acessorios" type="button">Acessórios</button>
+        <button class="filter-btn" data-filter="cuidados" type="button">Cuidados</button>
       </div>
 
       <div class="products-grid" id="products-grid">
-        <article class="product-card" data-category="ferramentas">
+        <!-- SHOPEE -->
+        <article class="product-card" data-store="shopee" data-category="ferramentas">
           <div class="product-media">
             <span class="product-tag">Ferramentas • Shopee</span>
             <img src="download.png" alt="Kit 46 peças de ferramentas multifuncionais com maleta vermelha e chave catraca">
@@ -1023,7 +1055,7 @@
           </div>
         </article>
 
-        <article class="product-card" data-category="audio">
+        <article class="product-card" data-store="shopee" data-category="audio">
           <div class="product-media">
             <span class="product-tag">Áudio • Shopee</span>
             <img src="image_45e7d8.png" alt="Fones de ouvido sem fio pretos RS-27 com estojo de carregamento">
@@ -1043,7 +1075,7 @@
           </div>
         </article>
 
-        <article class="product-card" data-category="moto">
+        <article class="product-card" data-store="shopee" data-category="moto">
           <div class="product-media">
             <span class="product-tag">Moto • Shopee</span>
             <img src="image_471941.png" alt="Intercomunicador Bluetooth para capacete IPX6 à prova d'água com LED RGB">
@@ -1063,7 +1095,7 @@
           </div>
         </article>
 
-        <article class="product-card" data-category="audio">
+        <article class="product-card" data-store="shopee" data-category="audio">
           <div class="product-media">
             <span class="product-tag">Áudio • Shopee</span>
             <img src="image_47955f.png" alt="Headphone sem fio Fone BT 510 com até 40 horas de bateria">
@@ -1083,7 +1115,7 @@
           </div>
         </article>
 
-        <article class="product-card" data-category="audio">
+        <article class="product-card" data-store="shopee" data-category="audio">
           <div class="product-media">
             <span class="product-tag">Áudio • Shopee</span>
             <img src="image_47f9a3.png" alt="Fones de ouvido sem fio brancos com estojo carregador">
@@ -1102,6 +1134,208 @@
             </div>
           </div>
         </article>
+
+        <!-- ALIEXPRESS -->
+        <article class="product-card" data-store="aliexpress" data-category="cuidados">
+          <div class="product-media">
+            <span class="product-tag">Cuidados • AliExpress</span>
+            <img src="imagem-2.png" alt="Maquininha Barbeador Clipper Elétrico Dragão">
+          </div>
+          <div class="product-body">
+            <div class="product-info">
+              <h3>Maquininha Barbeador Clipper Elétrico Dragão</h3>
+              <p>Máquina de cortar cabelo e aparar barba estilo Dragão — Neverdie Store.</p>
+            </div>
+            <div class="product-footer">
+              <div class="price-row">
+                <span class="price-label">Preço médio</span>
+                <span class="price-value">R$ 52,22</span>
+              </div>
+              <a href="https://s.click.aliexpress.com/e/_c3bDPY1E" target="_blank" rel="noopener noreferrer" class="btn-cta">Ver oferta no AliExpress →</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card" data-store="aliexpress" data-category="acessorios">
+          <div class="product-media">
+            <span class="product-tag">Acessórios • AliExpress</span>
+            <img src="imagem-4.png" alt="Pochete Masculina à Prova d'Água">
+          </div>
+          <div class="product-body">
+            <div class="product-info">
+              <h3>Pochete Masculina à Prova d'Água</h3>
+              <p>Grande capacidade com alça ajustável para atividades ao ar livre, viagens, corrida, caminhadas e ciclismo.</p>
+            </div>
+            <div class="product-footer">
+              <div class="price-row">
+                <span class="price-label">Preço médio</span>
+                <span class="price-value">R$ 15,69</span>
+              </div>
+              <a href="https://s.click.aliexpress.com/e/_c3bqP60o" target="_blank" rel="noopener noreferrer" class="btn-cta">Ver oferta no AliExpress →</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card" data-store="aliexpress" data-category="audio">
+          <div class="product-media">
+            <span class="product-tag">Áudio • AliExpress</span>
+            <img src="imagem-5.jpg" alt="Fones Sem Fio Bluetooth E6s TWS">
+          </div>
+          <div class="product-body">
+            <div class="product-info">
+              <h3>Fones Sem Fio Bluetooth E6s TWS</h3>
+              <p>Fones TWS sem fio com cancelamento de ruído e microfone integrado.</p>
+            </div>
+            <div class="product-footer">
+              <div class="price-row">
+                <span class="price-label">Preço médio</span>
+                <span class="price-value">R$ 19,99</span>
+              </div>
+              <a href="https://s.click.aliexpress.com/e/_c4Poxi3q" target="_blank" rel="noopener noreferrer" class="btn-cta">Ver oferta no AliExpress →</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card" data-store="aliexpress" data-category="acessorios">
+          <div class="product-media">
+            <span class="product-tag">Acessórios • AliExpress</span>
+            <img src="imagem-3.jpg" alt="Mouse GOOJODOQ Bluetooth + 2.4G">
+          </div>
+          <div class="product-body">
+            <div class="product-info">
+              <h3>Mouse GOOJODOQ Bluetooth + 2.4G</h3>
+              <p>Modo duplo recarregável com luz colorida, 800-1200-1600 DPI, clique silencioso e design ergonômico.</p>
+            </div>
+            <div class="product-footer">
+              <div class="price-row">
+                <span class="price-label">Preço médio</span>
+                <span class="price-value">R$ 22,59</span>
+              </div>
+              <a href="https://s.click.aliexpress.com/e/_c3jj3Sg0" target="_blank" rel="noopener noreferrer" class="btn-cta">Ver oferta no AliExpress →</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card" data-store="aliexpress" data-category="moto">
+          <div class="product-media">
+            <span class="product-tag">Moto • AliExpress</span>
+            <img src="imagem-1.png" alt="Suporte de Celular para Moto com USB">
+          </div>
+          <div class="product-body">
+            <div class="product-info">
+              <h3>Suporte de Celular para Moto com USB</h3>
+              <p>Suporte articulado pinça aranha em alumínio para GPS com carregador USB.</p>
+            </div>
+            <div class="product-footer">
+              <div class="price-row">
+                <span class="price-label">Preço médio</span>
+                <span class="price-value">R$ 55,55</span>
+              </div>
+              <a href="https://s.click.aliexpress.com/e/_c3P1liSG" target="_blank" rel="noopener noreferrer" class="btn-cta">Ver oferta no AliExpress →</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- MERCADO LIVRE -->
+        <article class="product-card" data-store="mercadolivre" data-category="ferramentas">
+          <div class="product-media">
+            <span class="product-tag">Ferramentas • Mercado Livre</span>
+            <img src="download.jpg" alt="Kit 46 peças de ferramentas multifuncionais com maleta vermelha e chave catraca">
+          </div>
+          <div class="product-body">
+            <div class="product-info">
+              <h3>Jogo de Soquete 40 Peças</h3>
+              <p>Chave catraca reversível, resistente à pressão e à abrasão. Ideal para pequenos reparos e manutenção.</p>
+            </div>
+            <div class="product-footer">
+              <div class="price-row">
+                <span class="price-label">Preço médio</span>
+                <span class="price-value">R$ 00,00</span>
+              </div>
+              <a href="https://meli.la/1pJX12A" target="_blank" rel="noopener noreferrer" class="btn-cta">Ver oferta no Mercado Livre →</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card" data-store="mercadolivre" data-category="audio">
+          <div class="product-media">
+            <span class="product-tag">Áudio • Mercado Livre</span>
+            <img src="image_45e7d8.jpg" alt="Fones de ouvido sem fio pretos RS-27 com estojo de carregamento">
+          </div>
+          <div class="product-body">
+            <div class="product-info">
+              <h3>Xiaomi Redmi Airdots</h3>
+              <p>Fones de ouvido sem fio Bluetooth compactos com estojo recarregável para o dia a dia.</p>
+            </div>
+            <div class="product-footer">
+              <div class="price-row">
+                <span class="price-label">Preço médio</span>
+                <span class="price-value">R$ 00,00</span>
+              </div>
+              <a href="https://meli.la/22r6myG" target="_blank" rel="noopener noreferrer" class="btn-cta">Ver oferta no Mercado Livre →</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card" data-store="mercadolivre" data-category="moto">
+          <div class="product-media">
+            <span class="product-tag">Moto • Mercado Livre</span>
+            <img src="image_471941.jpg" alt="Intercomunicador Bluetooth para capacete IPX6 à prova d'água com LED RGB">
+          </div>
+          <div class="product-body">
+            <div class="product-info">
+              <h3>Fone Bluetooth para Capacete</h3>
+              <p>Kit Bluetooth 5.3 para chamadas mãos livres, com resistência à água conforme anúncio.</p>
+            </div>
+            <div class="product-footer">
+              <div class="price-row">
+                <span class="price-label">Preço médio</span>
+                <span class="price-value">R$ 00,00</span>
+              </div>
+              <a href="https://meli.la/2kNW3hx" target="_blank" rel="noopener noreferrer" class="btn-cta">Ver oferta no Mercado Livre →</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card" data-store="mercadolivre" data-category="audio">
+          <div class="product-media">
+            <span class="product-tag">Áudio • Mercado Livre</span>
+            <img src="image_47955f.jpg" alt="Headphone sem fio Fone BT 510 com até 40 horas de bateria">
+          </div>
+          <div class="product-body">
+            <div class="product-info">
+              <h3>Fone Bluetooth para Corrida e Academia</h3>
+              <p>Fone sem fio Bluetooth 5.0 com bateria de longa duração e encaixe firme para treinos.</p>
+            </div>
+            <div class="product-footer">
+              <div class="price-row">
+                <span class="price-label">Preço médio</span>
+                <span class="price-value">R$ 00,00</span>
+              </div>
+              <a href="https://meli.la/2mvNUuT" target="_blank" rel="noopener noreferrer" class="btn-cta">Ver oferta no Mercado Livre →</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="product-card" data-store="mercadolivre" data-category="audio">
+          <div class="product-media">
+            <span class="product-tag">Áudio • Mercado Livre</span>
+            <img src="image_47f9a3.jpg" alt="Fones de ouvido sem fio brancos com estojo carregador">
+          </div>
+          <div class="product-body">
+            <div class="product-info">
+              <h3>Fone Bluetooth I12 / I13 / PRO 4</h3>
+              <p>Fone de ouvido portátil sem fio Bluetooth, leve e prático para levar no bolso.</p>
+            </div>
+            <div class="product-footer">
+              <div class="price-row">
+                <span class="price-label">Preço médio</span>
+                <span class="price-value">R$ 00,00</span>
+              </div>
+              <a href="https://meli.la/1KhNr5o" target="_blank" rel="noopener noreferrer" class="btn-cta">Ver oferta no Mercado Livre →</a>
+            </div>
+          </div>
+        </article>
       </div>
     </section>
 
@@ -1112,11 +1346,11 @@
       <div class="faq-list">
         <details class="faq-item">
           <summary>A compra é feita diretamente neste site?</summary>
-          <p>Não. Este site funciona apenas como vitrine e curadoria. Todo o pagamento, envio e garantia acontecem diretamente dentro da Shopee.</p>
+          <p>Não. Este site funciona apenas como vitrine e curadoria. Todo o pagamento, envio e garantia acontecem diretamente dentro da Shopee, do AliExpress ou do Mercado Livre.</p>
         </details>
         <details class="faq-item">
           <summary>Os preços estão sempre exatos?</summary>
-          <p>Como as lojas alteram promoções e cupons com frequência, o valor mostrado aqui serve como referência. Confira sempre o preço final no anúncio da Shopee.</p>
+          <p>Como as lojas alteram promoções e cupons com frequência, o valor mostrado aqui serve como referência. Confira sempre o preço final no anúncio oficial.</p>
         </details>
         <details class="faq-item">
           <summary>Como falar com o Sylenns?</summary>
@@ -1329,17 +1563,37 @@
       requestAnimationFrame(draw);
     })();
 
-    // Filtro por categoria
-    const filterButtons = document.querySelectorAll('.filter-btn');
+    // Filtro combinado por Loja e Categoria
+    const storeButtons = document.querySelectorAll('[data-store].filter-btn');
+    const categoryButtons = document.querySelectorAll('[data-filter].filter-btn');
     const productCards = document.querySelectorAll('.product-card');
-    filterButtons.forEach((btn) => {
+
+    let selectedStore = 'todas';
+    let selectedCategory = 'todos';
+
+    function applyProductFilters() {
+      productCards.forEach((card) => {
+        const matchStore = selectedStore === 'todas' || card.dataset.store === selectedStore;
+        const matchCategory = selectedCategory === 'todos' || card.dataset.category === selectedCategory;
+        card.classList.toggle('hidden', !(matchStore && matchCategory));
+      });
+    }
+
+    storeButtons.forEach((btn) => {
       btn.addEventListener('click', () => {
-        filterButtons.forEach((b) => b.classList.remove('active'));
+        storeButtons.forEach((b) => b.classList.remove('active'));
         btn.classList.add('active');
-        const filter = btn.dataset.filter;
-        productCards.forEach((card) => {
-          card.classList.toggle('hidden', filter !== 'todos' && card.dataset.category !== filter);
-        });
+        selectedStore = btn.dataset.store;
+        applyProductFilters();
+      });
+    });
+
+    categoryButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        categoryButtons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        selectedCategory = btn.dataset.filter;
+        applyProductFilters();
       });
     });
   </script>
