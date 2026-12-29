@@ -106,13 +106,24 @@
     .item-info { flex: 1; min-width: 200px; }
     .item-info strong { display: block; font-size: 0.95rem; }
     .item-info span { font-size: 0.82rem; color: var(--muted); }
+    .old-price { text-decoration: line-through; opacity: 0.75; margin-left: 4px; }
+    .badge-off {
+      display: inline-block;
+      margin-left: 6px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(34, 197, 94, 0.16);
+      color: var(--ok);
+      font-weight: 700;
+      font-size: 0.78rem;
+    }
     .item-actions { display: flex; gap: 8px; }
   </style>
 </head>
 <body>
   <div class="wrap">
     <h1>Cadastro de Achadinhos</h1>
-    <p class="sub">Importe dados de Shopee, AliExpress e Mercado Livre usando apenas o link da imagem (sem subir fotos para o Git).</p>
+    <p class="sub">Importe dados de Shopee, AliExpress e Mercado Livre com preço original e desconto no JSON.</p>
 
     <div class="card">
       <label for="linkImport">1. Cole o link do produto (ou link de afiliado)</label>
@@ -131,8 +142,16 @@
           <input id="titulo" type="text" placeholder="Nome do produto" />
         </div>
         <div>
-          <label for="preco">Preço (ex: 49.90)</label>
+          <label for="preco">Preço atual (ex: 49.90)</label>
           <input id="preco" type="text" placeholder="49.90" />
+        </div>
+        <div>
+          <label for="precoOriginal">Preço original (ex: 79.90)</label>
+          <input id="precoOriginal" type="text" placeholder="79.90" />
+        </div>
+        <div>
+          <label for="desconto">Desconto % (opcional)</label>
+          <input id="desconto" type="number" min="0" max="99" step="1" placeholder="Ex: 38" />
         </div>
         <div>
           <label for="loja">Loja</label>
@@ -201,6 +220,30 @@
 
     const $ = (id) => document.getElementById(id);
 
+    function parseMoney(val) {
+      if (val === null || val === undefined || val === "") return 0;
+      const cleaned = String(val).replace(/[^\d.,-]/g, "").replace(",", ".");
+      const n = parseFloat(cleaned);
+      return Number.isFinite(n) && n > 0 ? n : 0;
+    }
+
+    function formatBRL(val) {
+      return `R$ ${Number(val || 0).toFixed(2).replace(".", ",")}`;
+    }
+
+    function calcularDesconto(preco, precoOriginal, descontoManual) {
+      if (preco > 0 && precoOriginal > preco) {
+        const pct = Math.round(((precoOriginal - preco) / precoOriginal) * 100);
+        return { precoOriginal, descontoPercent: pct, descontoLabel: `-${pct}%` };
+      }
+      const pctManual = parseInt(descontoManual, 10);
+      if (preco > 0 && Number.isFinite(pctManual) && pctManual > 0 && pctManual < 100) {
+        const orig = Number((preco / (1 - pctManual / 100)).toFixed(2));
+        return { precoOriginal: orig, descontoPercent: pctManual, descontoLabel: `-${pctManual}%` };
+      }
+      return { precoOriginal: null, descontoPercent: null, descontoLabel: "" };
+    }
+
     function setStatus(msg, isError = false) {
       $("status").textContent = msg;
       $("status").className = isError ? "err" : "ok";
@@ -215,6 +258,8 @@
       $("linkImport").value = "";
       $("titulo").value = "";
       $("preco").value = "";
+      $("precoOriginal").value = "";
+      $("desconto").value = "";
       $("imagem").value = "";
       $("urlProduto").value = "";
       $("previewImg").src = "";
@@ -232,6 +277,8 @@
       editIndex = idx;
       $("titulo").value = p.titulo || "";
       $("preco").value = p.preco ?? "";
+      $("precoOriginal").value = p.precoOriginal ?? "";
+      $("desconto").value = p.descontoPercent ?? "";
       $("loja").value = ["Shopee", "AliExpress", "Mercado Livre", "Outro"].includes(p.loja)
         ? p.loja
         : "Outro";
@@ -260,11 +307,14 @@
       produtos.forEach((p, idx) => {
         const div = document.createElement("div");
         div.className = "item" + (editIndex === idx ? " editing" : "");
+        const hasOrig = Number(p.precoOriginal) > Number(p.preco);
+        const origHtml = hasOrig ? `<span class="old-price">${formatBRL(p.precoOriginal)}</span>` : "";
+        const offHtml = p.descontoLabel ? `<span class="badge-off">${p.descontoLabel}</span>` : "";
         div.innerHTML = `
           <img src="${p.imagem || ""}" alt="" onerror="this.style.visibility='hidden'" />
           <div class="item-info">
             <strong>${p.titulo}</strong>
-            <span>${p.loja} • ${p.categoria || "Outros"} • R$ ${Number(p.preco || 0).toFixed(2).replace(".", ",")}</span>
+            <span>${p.loja} • ${p.categoria || "Outros"} • ${formatBRL(p.preco)}${origHtml}${offHtml}</span>
           </div>
           <div class="item-actions">
             <button class="edit" type="button">Editar</button>
@@ -281,6 +331,17 @@
         lista.appendChild(div);
       });
     }
+
+    function syncDescontoFromInputs() {
+      const preco = parseMoney($("preco").value);
+      const orig = parseMoney($("precoOriginal").value);
+      if (preco > 0 && orig > preco) {
+        $("desconto").value = Math.round(((orig - preco) / orig) * 100);
+      }
+    }
+
+    $("preco").addEventListener("input", syncDescontoFromInputs);
+    $("precoOriginal").addEventListener("input", syncDescontoFromInputs);
 
     $("imagem").addEventListener("input", () => {
       $("previewImg").src = $("imagem").value.trim();
@@ -309,6 +370,8 @@
         $("imagem").value = data.image || "";
         $("previewImg").src = data.image || "";
         $("preco").value = data.price || "";
+        $("precoOriginal").value = data.originalPrice || "";
+        $("desconto").value = data.discountPercent || "";
         $("urlProduto").value = data.url || link;
         $("loja").value = ["Shopee", "AliExpress", "Mercado Livre"].includes(data.source)
           ? data.source
@@ -339,10 +402,17 @@
         return setStatus("Preencha pelo menos Título e Link do produto.", true);
       }
 
+      const preco = parseMoney($("preco").value);
+      const origInput = parseMoney($("precoOriginal").value);
+      const discCalc = calcularDesconto(preco, origInput, $("desconto").value);
+
       const dados = {
         id: editIndex !== null ? produtos[editIndex].id : Date.now(),
         titulo,
-        preco: parseFloat(String($("preco").value).replace(",", ".")) || 0,
+        preco,
+        precoOriginal: discCalc.precoOriginal,
+        descontoPercent: discCalc.descontoPercent,
+        descontoLabel: discCalc.descontoLabel,
         loja: $("loja").value,
         categoria: $("categoria").value,
         imagem,
