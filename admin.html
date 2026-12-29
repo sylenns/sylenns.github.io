@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin - Achadinho</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #f97316;
+      --border: #334155;
+      --ok: #22c55e;
+      --err: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 20px;
+    }
+    .wrap { max-width: 960px; margin: 0 auto; }
+    h1 { margin: 0 0 6px; font-size: 1.5rem; }
+    p.sub { margin: 0 0 20px; color: var(--muted); font-size: 0.95rem; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    label { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 4px; }
+    input, select, button {
+      font: inherit;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+    }
+    input, select {
+      width: 100%;
+      background: #0b1220;
+      color: var(--text);
+    }
+    button {
+      cursor: pointer;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      font-weight: 600;
+    }
+    button.secondary { background: #334155; }
+    button.danger { background: var(--err); padding: 6px 10px; font-size: 0.85rem; }
+    #status { margin-top: 10px; font-size: 0.9rem; }
+    .ok { color: var(--ok); }
+    .err { color: var(--err); }
+    .preview-box {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+    .preview-box img {
+      width: 96px;
+      height: 96px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #0b1220;
+    }
+    .list { display: grid; gap: 10px; margin-top: 12px; }
+    .item {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      background: #0b1220;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+    }
+    .item img {
+      width: 60px;
+      height: 60px;
+      object-fit: cover;
+      border-radius: 6px;
+      flex-shrink: 0;
+    }
+    .item-info { flex: 1; min-width: 0; }
+    .item-info strong { display: block; font-size: 0.95rem; }
+    .item-info span { font-size: 0.82rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Cadastro de Achadinhos</h1>
+    <p class="sub">Importe dados de Shopee, AliExpress e Mercado Livre usando apenas o link da imagem (sem subir fotos para o Git).</p>
+
+    <div class="card">
+      <label for="linkImport">1. Cole o link do produto (ou link de afiliado)</label>
+      <div class="row">
+        <input id="linkImport" type="url" placeholder="https://shopee.com.br/... ou https://produto.mercadolivre.com.br/..." style="flex:1; min-width:260px;" />
+        <button id="btnImportar" type="button">Importar dados</button>
+      </div>
+      <div id="status"></div>
+    </div>
+
+    <div class="card">
+      <label>2. Revise e salve no JSON</label>
+      <div class="grid">
+        <div>
+          <label for="titulo">Título</label>
+          <input id="titulo" type="text" placeholder="Nome do produto" />
+        </div>
+        <div>
+          <label for="preco">Preço (ex: 49.90)</label>
+          <input id="preco" type="text" placeholder="49.90" />
+        </div>
+        <div>
+          <label for="loja">Loja</label>
+          <select id="loja">
+            <option value="Shopee">Shopee</option>
+            <option value="AliExpress">AliExpress</option>
+            <option value="Mercado Livre">Mercado Livre</option>
+            <option value="Outro">Outro</option>
+          </select>
+        </div>
+        <div>
+          <label for="categoria">Categoria</label>
+          <input id="categoria" type="text" placeholder="Ex: Casa, Eletrônicos, Beleza" />
+        </div>
+      </div>
+
+      <div class="grid">
+        <div>
+          <label for="imagem">URL externa da imagem</label>
+          <input id="imagem" type="url" placeholder="https://..." />
+        </div>
+        <div>
+          <label for="urlProduto">Link final (afiliado)</label>
+          <input id="urlProduto" type="url" placeholder="https://..." />
+        </div>
+      </div>
+
+      <div class="preview-box">
+        <img id="previewImg" src="" alt="Prévia da foto" />
+        <button id="btnAdicionar" type="button">Adicionar à lista</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="row" style="justify-content: space-between; align-items: center;">
+        <strong>Produtos cadastrados (<span id="count">0</span>)</strong>
+        <div class="row">
+          <button id="btnCopiar" class="secondary" type="button">Copiar JSON</button>
+          <button id="btnBaixar" type="button">Baixar produtos.json</button>
+          <button id="btnLimpar" class="secondary" type="button">Limpar lista</button>
+        </div>
+      </div>
+      <div id="lista" class="list"></div>
+    </div>
+  </div>
+
+  <script>
+    // TROQUE PELA URL REAL DO SEU WORKER
+    const WORKER_URL = "https://sylenns.github.io/admin.html";
+    const STORAGE_KEY = "achadinho_produtos_v1";
+
+    let produtos = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+
+    const $ = (id) => document.getElementById(id);
+
+    function setStatus(msg, isError = false) {
+      $("status").textContent = msg;
+      $("status").className = isError ? "err" : "ok";
+    }
+
+    function salvarLocal() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(produtos));
+      renderLista();
+    }
+
+    function renderLista() {
+      $("count").textContent = produtos.length;
+      const lista = $("lista");
+      lista.innerHTML = "";
+      produtos.forEach((p, idx) => {
+        const div = document.createElement("div");
+        div.className = "item";
+        div.innerHTML = `
+          <img src="${p.imagem || ""}" alt="" onerror="this.style.visibility='hidden'" />
+          <div class="item-info">
+            <strong>${p.titulo}</strong>
+            <span>${p.loja} • ${p.categoria || "Sem categoria"} • R$ ${Number(p.preco || 0).toFixed(2).replace(".", ",")}</span>
+          </div>
+          <button class="danger" type="button" data-idx="${idx}">Remover</button>
+        `;
+        div.querySelector("button").addEventListener("click", () => {
+          produtos.splice(idx, 1);
+          salvarLocal();
+        });
+        lista.appendChild(div);
+      });
+    }
+
+    $("imagem").addEventListener("input", () => {
+      $("previewImg").src = $("imagem").value.trim();
+    });
+
+    $("btnImportar").addEventListener("click", async () => {
+      const link = $("linkImport").value.trim();
+      if (!link) return setStatus("Cole um link primeiro.", true);
+
+      setStatus("Buscando dados no Worker...");
+      try {
+        const resp = await fetch(`${WORKER_URL}/api/importar`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ link }),
+        });
+        const data = await resp.json();
+        if (!resp.ok) throw new Error(data.error || "Erro ao importar.");
+
+        $("titulo").value = data.title || "";
+        $("imagem").value = data.image || "";
+        $("previewImg").src = data.image || "";
+        $("preco").value = data.price || "";
+        $("urlProduto").value = data.url || link;
+        $("loja").value = ["Shopee", "AliExpress", "Mercado Livre"].includes(data.source)
+          ? data.source
+          : "Outro";
+
+        if (data.blockedHint) {
+          setStatus(data.blockedHint, true);
+        } else {
+          setStatus("Dados importados! Confira os campos e clique em Adicionar.");
+        }
+      } catch (err) {
+        setStatus("Falha: " + err.message, true);
+      }
+    });
+
+    $("btnAdicionar").addEventListener("click", () => {
+      const titulo = $("titulo").value.trim();
+      const imagem = $("imagem").value.trim();
+      const link = $("urlProduto").value.trim() || $("linkImport").value.trim();
+
+      if (!titulo || !link) {
+        return setStatus("Preencha pelo menos Título e Link do produto.", true);
+      }
+
+      produtos.unshift({
+        id: Date.now(),
+        titulo,
+        preco: parseFloat(String($("preco").value).replace(",", ".")) || 0,
+        loja: $("loja").value,
+        categoria: $("categoria").value.trim(),
+        imagem,
+        link,
+      });
+
+      salvarLocal();
+      setStatus("Produto adicionado à lista!");
+      $("linkImport").value = "";
+      $("titulo").value = "";
+      $("preco").value = "";
+      $("imagem").value = "";
+      $("urlProduto").value = "";
+      $("previewImg").src = "";
+    });
+
+    $("btnCopiar").addEventListener("click", async () => {
+      const json = JSON.stringify(produtos, null, 2);
+      await navigator.clipboard.writeText(json);
+      setStatus("JSON copiado para a área de transferência!");
+    });
+
+    $("btnBaixar").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(produtos, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "produtos.json";
+      a.click();
+      URL.revokeObjectURL(a.href);
+    });
+
+    $("btnLimpar").addEventListener("click", () => {
+      if (confirm("Limpar todos os produtos salvos neste navegador?")) {
+        produtos = [];
+        salvarLocal();
+      }
+    });
+
+    renderLista();
+  </script>
+</body>
+</html>
