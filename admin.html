@@ -11,6 +11,7 @@
       --text: #f8fafc;
       --muted: #94a3b8;
       --accent: #f97316;
+      --edit: #38bdf8;
       --border: #334155;
       --ok: #22c55e;
       --err: #ef4444;
@@ -33,7 +34,7 @@
       padding: 16px;
       margin-bottom: 16px;
     }
-    .row { display: flex; gap: 10px; flex-wrap: wrap; }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -60,6 +61,7 @@
       font-weight: 600;
     }
     button.secondary { background: #334155; }
+    button.edit { background: var(--edit); color: #0b1220; padding: 6px 10px; font-size: 0.85rem; }
     button.danger { background: var(--err); padding: 6px 10px; font-size: 0.85rem; }
     #status { margin-top: 10px; font-size: 0.9rem; }
     .ok { color: var(--ok); }
@@ -88,6 +90,11 @@
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 10px;
+      flex-wrap: wrap;
+    }
+    .item.editing {
+      border-color: var(--edit);
+      box-shadow: 0 0 0 1px var(--edit);
     }
     .item img {
       width: 60px;
@@ -96,9 +103,10 @@
       border-radius: 6px;
       flex-shrink: 0;
     }
-    .item-info { flex: 1; min-width: 0; }
+    .item-info { flex: 1; min-width: 200px; }
     .item-info strong { display: block; font-size: 0.95rem; }
     .item-info span { font-size: 0.82rem; color: var(--muted); }
+    .item-actions { display: flex; gap: 8px; }
   </style>
 </head>
 <body>
@@ -109,14 +117,14 @@
     <div class="card">
       <label for="linkImport">1. Cole o link do produto (ou link de afiliado)</label>
       <div class="row">
-        <input id="linkImport" type="url" placeholder="https://shopee.com.br/... ou https://produto.mercadolivre.com.br/..." style="flex:1; min-width:260px;" />
+        <input id="linkImport" type="url" placeholder="https://shopee.com.br/... ou https://s.click.aliexpress.com/..." style="flex:1; min-width:260px;" />
         <button id="btnImportar" type="button">Importar dados</button>
       </div>
       <div id="status"></div>
     </div>
 
     <div class="card">
-      <label>2. Revise e salve no JSON</label>
+      <label id="formTitle">2. Revise e salve no JSON</label>
       <div class="grid">
         <div>
           <label for="titulo">Título</label>
@@ -137,7 +145,17 @@
         </div>
         <div>
           <label for="categoria">Categoria</label>
-          <input id="categoria" type="text" placeholder="Ex: Casa, Eletrônicos, Beleza" />
+          <select id="categoria">
+            <option value="Ferramentas">Ferramentas</option>
+            <option value="Utensílios">Utensílios</option>
+            <option value="Moda e Acessórios">Moda e Acessórios</option>
+            <option value="Áudio">Áudio</option>
+            <option value="Informática">Informática</option>
+            <option value="Moto e Automotivo">Moto e Automotivo</option>
+            <option value="Casa e Decoração">Casa e Decoração</option>
+            <option value="Beleza e Cuidados">Beleza e Cuidados</option>
+            <option value="Outros">Outros</option>
+          </select>
         </div>
       </div>
 
@@ -155,13 +173,16 @@
       <div class="preview-box">
         <img id="previewImg" src="" alt="Prévia da foto" />
         <button id="btnAdicionar" type="button">Adicionar à lista</button>
+        <button id="btnCancelarEdicao" class="secondary" type="button" style="display:none;">Cancelar edição</button>
       </div>
     </div>
 
     <div class="card">
-      <div class="row" style="justify-content: space-between; align-items: center;">
+      <div class="row" style="justify-content: space-between;">
         <strong>Produtos cadastrados (<span id="count">0</span>)</strong>
         <div class="row">
+          <input id="inputJsonFile" type="file" accept=".json,application/json" style="display:none;" />
+          <button id="btnCarregarJson" class="secondary" type="button">Carregar produtos.json</button>
           <button id="btnCopiar" class="secondary" type="button">Copiar JSON</button>
           <button id="btnBaixar" type="button">Baixar produtos.json</button>
           <button id="btnLimpar" class="secondary" type="button">Limpar lista</button>
@@ -172,11 +193,11 @@
   </div>
 
   <script>
-    // TROQUE PELA URL REAL DO SEU WORKER
     const WORKER_URL = "https://achadinho-api.sylenns-oficial.workers.dev";
     const STORAGE_KEY = "achadinho_produtos_v1";
 
     let produtos = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+    let editIndex = null;
 
     const $ = (id) => document.getElementById(id);
 
@@ -190,22 +211,70 @@
       renderLista();
     }
 
+    function limparFormulario() {
+      $("linkImport").value = "";
+      $("titulo").value = "";
+      $("preco").value = "";
+      $("imagem").value = "";
+      $("urlProduto").value = "";
+      $("previewImg").src = "";
+      editIndex = null;
+      $("formTitle").textContent = "2. Revise e salve no JSON";
+      $("btnAdicionar").textContent = "Adicionar à lista";
+      $("btnCancelarEdicao").style.display = "none";
+      renderLista();
+    }
+
+    function iniciarEdicao(idx) {
+      const p = produtos[idx];
+      if (!p) return;
+
+      editIndex = idx;
+      $("titulo").value = p.titulo || "";
+      $("preco").value = p.preco ?? "";
+      $("loja").value = ["Shopee", "AliExpress", "Mercado Livre", "Outro"].includes(p.loja)
+        ? p.loja
+        : "Outro";
+
+      const catSelect = $("categoria");
+      const hasCat = Array.from(catSelect.options).some((opt) => opt.value === p.categoria);
+      catSelect.value = hasCat ? p.categoria : "Outros";
+
+      $("imagem").value = p.imagem || "";
+      $("previewImg").src = p.imagem || "";
+      $("urlProduto").value = p.link || "";
+      $("linkImport").value = p.link || "";
+
+      $("formTitle").textContent = `Editando produto #${idx + 1}: ${p.titulo}`;
+      $("btnAdicionar").textContent = "Salvar alterações";
+      $("btnCancelarEdicao").style.display = "inline-block";
+      setStatus("Modo de edição ativado. Ajuste os campos e clique em Salvar alterações.");
+      renderLista();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
     function renderLista() {
       $("count").textContent = produtos.length;
       const lista = $("lista");
       lista.innerHTML = "";
       produtos.forEach((p, idx) => {
         const div = document.createElement("div");
-        div.className = "item";
+        div.className = "item" + (editIndex === idx ? " editing" : "");
         div.innerHTML = `
           <img src="${p.imagem || ""}" alt="" onerror="this.style.visibility='hidden'" />
           <div class="item-info">
             <strong>${p.titulo}</strong>
-            <span>${p.loja} • ${p.categoria || "Sem categoria"} • R$ ${Number(p.preco || 0).toFixed(2).replace(".", ",")}</span>
+            <span>${p.loja} • ${p.categoria || "Outros"} • R$ ${Number(p.preco || 0).toFixed(2).replace(".", ",")}</span>
           </div>
-          <button class="danger" type="button" data-idx="${idx}">Remover</button>
+          <div class="item-actions">
+            <button class="edit" type="button">Editar</button>
+            <button class="danger" type="button">Remover</button>
+          </div>
         `;
-        div.querySelector("button").addEventListener("click", () => {
+        div.querySelector(".edit").addEventListener("click", () => iniciarEdicao(idx));
+        div.querySelector(".danger").addEventListener("click", () => {
+          if (editIndex === idx) limparFormulario();
+          else if (editIndex !== null && idx < editIndex) editIndex--;
           produtos.splice(idx, 1);
           salvarLocal();
         });
@@ -215,6 +284,11 @@
 
     $("imagem").addEventListener("input", () => {
       $("previewImg").src = $("imagem").value.trim();
+    });
+
+    $("btnCancelarEdicao").addEventListener("click", () => {
+      limparFormulario();
+      setStatus("Edição cancelada.");
     });
 
     $("btnImportar").addEventListener("click", async () => {
@@ -240,10 +314,16 @@
           ? data.source
           : "Outro";
 
+        if (data.suggestedCategory) {
+          const catSelect = $("categoria");
+          const hasCat = Array.from(catSelect.options).some((opt) => opt.value === data.suggestedCategory);
+          if (hasCat) catSelect.value = data.suggestedCategory;
+        }
+
         if (data.blockedHint) {
           setStatus(data.blockedHint, true);
         } else {
-          setStatus("Dados importados! Confira os campos e clique em Adicionar.");
+          setStatus("Dados importados! Confira os campos e clique em Adicionar/Salvar.");
         }
       } catch (err) {
         setStatus("Falha: " + err.message, true);
@@ -259,24 +339,48 @@
         return setStatus("Preencha pelo menos Título e Link do produto.", true);
       }
 
-      produtos.unshift({
-        id: Date.now(),
+      const dados = {
+        id: editIndex !== null ? produtos[editIndex].id : Date.now(),
         titulo,
         preco: parseFloat(String($("preco").value).replace(",", ".")) || 0,
         loja: $("loja").value,
-        categoria: $("categoria").value.trim(),
+        categoria: $("categoria").value,
         imagem,
         link,
-      });
+      };
 
+      if (editIndex !== null) {
+        produtos[editIndex] = dados;
+        setStatus("Produto atualizado! Lembre de baixar e subir o produtos.json no GitHub.");
+      } else {
+        produtos.unshift(dados);
+        setStatus("Produto adicionado à lista!");
+      }
+
+      limparFormulario();
       salvarLocal();
-      setStatus("Produto adicionado à lista!");
-      $("linkImport").value = "";
-      $("titulo").value = "";
-      $("preco").value = "";
-      $("imagem").value = "";
-      $("urlProduto").value = "";
-      $("previewImg").src = "";
+    });
+
+    $("btnCarregarJson").addEventListener("click", () => {
+      $("inputJsonFile").click();
+    });
+
+    $("inputJsonFile").addEventListener("change", async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      try {
+        const text = await file.text();
+        const data = JSON.parse(text);
+        if (!Array.isArray(data)) throw new Error("O arquivo precisa ser uma lista JSON.");
+        produtos = data;
+        limparFormulario();
+        salvarLocal();
+        setStatus(`${produtos.length} produto(s) carregado(s) do JSON.`);
+      } catch (err) {
+        setStatus("Erro ao ler JSON: " + err.message, true);
+      } finally {
+        e.target.value = "";
+      }
     });
 
     $("btnCopiar").addEventListener("click", async () => {
@@ -297,6 +401,7 @@
     $("btnLimpar").addEventListener("click", () => {
       if (confirm("Limpar todos os produtos salvos neste navegador?")) {
         produtos = [];
+        limparFormulario();
         salvarLocal();
       }
     });
