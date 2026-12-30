@@ -1512,11 +1512,11 @@
 
     // Playlist de Músicas
     // Playlist de Músicas
+        // Playlist de Músicas
     const playlist = [
-      { title: 'Lo-Fi Rain on the Windowsill', src: 'Lofi_Rain_on_the_Windowsill.mp3' }
       { title: 'Rainy City Dreams', src: 'Rainy_City_Dreams_320kbps_44100Hz.mp3' },
+      { title: 'Lo-Fi Rain on the Windowsill', src: 'rain_on_the_sill.mp3' }
     ];
-
     let currentTrackIndex = 0;
 
     const audio = document.getElementById('bg-music');
@@ -1529,34 +1529,62 @@
 
     audio.volume = Number(volumeSlider.value);
 
-    function loadTrack(index, autoPlay = false) {
-      currentTrackIndex = (index + playlist.length) % playlist.length;
-      const track = playlist[currentTrackIndex];
-      audio.src = track.src;
-      trackTitleEl.textContent = track.title;
-      trackTitleEl.title = track.title;
-      if (autoPlay) {
-        audio.play().then(syncPlayIcon).catch(syncPlayIcon);
-      } else {
-        syncPlayIcon();
-      }
+    function syncPlayIcon() {
+      playPauseBtn.textContent = audio.paused ? '▶' : '⏸';
     }
 
-    function syncPlayIcon() { playPauseBtn.textContent = audio.paused ? '▶' : '⏸'; }
     function syncVolumeIcon() {
       if (audio.muted || audio.volume === 0) muteBtn.textContent = '🔇';
       else muteBtn.textContent = audio.volume < 0.5 ? '🔉' : '🔊';
     }
 
+    function loadTrack(index, autoPlay = false) {
+      currentTrackIndex = (index + playlist.length) % playlist.length;
+      const track = playlist[currentTrackIndex];
+
+      audio.pause();
+      audio.src = encodeURI(track.src);
+      trackTitleEl.textContent = track.title;
+      trackTitleEl.title = track.title;
+      audio.load();
+
+      if (autoPlay) {
+        audio.play().then(syncPlayIcon).catch((err) => {
+          console.warn('Play bloqueado ou falhou:', err);
+          syncPlayIcon();
+        });
+      } else {
+        syncPlayIcon();
+      }
+    }
+
     loadTrack(0, false);
+
+    audio.addEventListener('play', syncPlayIcon);
+    audio.addEventListener('pause', syncPlayIcon);
+
+    audio.addEventListener('error', () => {
+      const atual = playlist[currentTrackIndex];
+      trackTitleEl.textContent = `Erro: ${atual.src}`;
+      trackTitleEl.title = `Falha ao carregar ${atual.src}`;
+      syncPlayIcon();
+      console.warn('Falha ao carregar áudio:', audio.error, atual.src);
+    });
 
     audio.addEventListener('ended', () => {
       loadTrack(currentTrackIndex + 1, true);
     });
 
     playPauseBtn.addEventListener('click', () => {
-      if (audio.paused) audio.play().then(syncPlayIcon).catch(() => {});
-      else { audio.pause(); syncPlayIcon(); }
+      if (audio.paused) {
+        audio.play().then(syncPlayIcon).catch((err) => {
+          console.warn('Falha ao iniciar:', err);
+          syncPlayIcon();
+        });
+      } else {
+        audio.pause();
+        syncPlayIcon();
+      }
     });
 
     prevTrackBtn.addEventListener('click', () => {
@@ -1577,6 +1605,7 @@
       audio.muted = !audio.muted;
       syncVolumeIcon();
     });
+
 
     window.addEventListener('DOMContentLoaded', () => {
       audio.play().then(syncPlayIcon).catch(syncPlayIcon);
