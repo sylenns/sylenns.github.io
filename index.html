@@ -6,7 +6,6 @@
   <meta name="description" content="Sem rosto. Só sinal. Frequências no silêncio, vídeos nas entrelinhas e seleções fora do comum." />
   <meta name="theme-color" content="#0B0C0E" />
   <title>SYLENNS — Frequência • Sombra • Sinal</title>
-  <link rel="icon" type="image/jpeg" href="logo.jpeg" /></title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
@@ -34,8 +33,15 @@
       --bar-right: linear-gradient(90deg, #a855f7, #ff0844);
       --bar-shadow-left: rgba(0, 242, 254, 0.45);
       --bar-shadow-right: rgba(255, 8, 68, 0.45);
-      --player-bg: rgba(17, 19, 23, 0.9);
+      --player-bg: rgba(17, 19, 23, 0.92);
       --player-border: rgba(79, 143, 166, 0.4);
+      /* Cores das Lojas */
+      --store-shopee: #EE4D2D;
+      --store-aliexpress: #E43225;
+      --store-ml: #FFE600;
+      --store-ml-text: #2D3277;
+      --discount-bg: #16a34a;
+      --discount-text: #ffffff;
     }
 
     :root[data-theme="light"] {
@@ -58,7 +64,7 @@
       --bar-right: linear-gradient(90deg, #f97316, #ef4444);
       --bar-shadow-left: rgba(34, 197, 94, 0.35);
       --bar-shadow-right: rgba(249, 115, 22, 0.35);
-      --player-bg: rgba(255, 255, 255, 0.92);
+      --player-bg: rgba(255, 255, 255, 0.94);
       --player-border: rgba(57, 127, 152, 0.35);
     }
 
@@ -245,22 +251,31 @@
       transform: translateY(-1px);
     }
 
+    /* PLAYER DE MÚSICA (DESKTOP: LATERAL) */
     .music-player {
       position: fixed;
       top: 74px;
       left: 14px;
       z-index: 60;
       width: 50px;
-      padding: 12px 8px;
+      padding: 12px 6px;
       border-radius: 26px;
       background: var(--player-bg);
       border: 1px solid var(--player-border);
       backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       box-shadow: var(--shadow-card);
+    }
+
+    .player-controls {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
     }
 
     .btn-control {
@@ -279,6 +294,26 @@
       transition: transform 0.2s ease, background-color 0.2s ease;
     }
 
+    .btn-track {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-size: 0.7rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .btn-track:hover {
+      border-color: var(--accent);
+      background: var(--bg-card-hover);
+    }
+
     :root[data-theme="light"] .btn-control {
       color: #ffffff;
     }
@@ -295,7 +330,7 @@
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       color: var(--text-soft);
       letter-spacing: 0.06em;
     }
@@ -316,7 +351,7 @@
     }
 
     .volume-slider-wrapper {
-      height: 74px;
+      height: 70px;
       width: 20px;
       display: flex;
       align-items: center;
@@ -325,7 +360,7 @@
 
     .music-player input[type="range"] {
       -webkit-appearance: none;
-      width: 70px;
+      width: 66px;
       height: 4px;
       border-radius: 999px;
       background: rgba(128, 128, 128, 0.35);
@@ -596,6 +631,7 @@
       color: var(--accent-hover);
     }
 
+    /* FILTROS DE LOJAS E CATEGORIAS UNIFICADAS */
     .filter-label {
       font-size: 0.72rem;
       text-transform: uppercase;
@@ -605,23 +641,35 @@
       display: block;
     }
 
+    .filters-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
     .filter-bar {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 14px;
+      align-items: center;
     }
 
     .filter-btn {
-      padding: 7px 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 14px;
       border-radius: 999px;
       border: 1px solid var(--border);
       background-color: var(--bg-card);
       color: var(--text-muted);
       font-family: inherit;
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       font-weight: 500;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.03em;
       cursor: pointer;
       transition: all 0.2s ease;
     }
@@ -638,6 +686,138 @@
       font-weight: 600;
     }
 
+    /* Cores e ícones oficiais das lojas nos botões */
+    .store-icon {
+      display: inline-flex;
+      width: 16px;
+      height: 16px;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .filter-btn[data-store="shopee"] {
+      border-color: rgba(238, 77, 45, 0.4);
+      color: #ff7a5c;
+    }
+    .filter-btn[data-store="shopee"].active {
+      background-color: var(--store-shopee);
+      border-color: var(--store-shopee);
+      color: #ffffff;
+    }
+
+    .filter-btn[data-store="aliexpress"] {
+      border-color: rgba(228, 50, 37, 0.4);
+      color: #ff6b61;
+    }
+    .filter-btn[data-store="aliexpress"].active {
+      background-color: var(--store-aliexpress);
+      border-color: var(--store-aliexpress);
+      color: #ffffff;
+    }
+
+    .filter-btn[data-store="mercadolivre"] {
+      border-color: rgba(255, 230, 0, 0.45);
+      color: #ffe600;
+    }
+    :root[data-theme="light"] .filter-btn[data-store="mercadolivre"] {
+      color: #8f7f00;
+      border-color: rgba(204, 180, 0, 0.55);
+    }
+    .filter-btn[data-store="mercadolivre"].active {
+      background-color: var(--store-ml);
+      border-color: var(--store-ml);
+      color: var(--store-ml-text);
+    }
+
+    /* Dropdown Unificado de Categorias */
+    .category-dropdown {
+      position: relative;
+      display: inline-block;
+    }
+
+    .category-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-width: 185px;
+      padding: 9px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background-color: var(--bg-card);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .category-toggle:hover,
+    .category-dropdown.open .category-toggle {
+      border-color: var(--accent);
+      background-color: var(--bg-card-hover);
+    }
+
+    .category-chevron {
+      font-size: 0.72rem;
+      color: var(--accent-hover);
+      transition: transform 0.2s ease;
+    }
+
+    .category-dropdown.open .category-chevron {
+      transform: rotate(180deg);
+    }
+
+    .category-menu {
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      min-width: 200px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+      padding: 6px;
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+      z-index: 40;
+      max-height: 280px;
+      overflow-y: auto;
+    }
+
+    .category-dropdown.open .category-menu {
+      display: flex;
+    }
+
+    .category-option {
+      width: 100%;
+      text-align: left;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      border: none;
+      background: transparent;
+      color: var(--text-soft);
+      font-family: inherit;
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .category-option:hover {
+      background-color: var(--bg-card-hover);
+      color: var(--text-main);
+    }
+
+    .category-option.active {
+      background-color: var(--accent-soft);
+      color: var(--accent-hover);
+      font-weight: 600;
+    }
+
+    /* GRADE DE PRODUTOS */
     .products-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
@@ -695,25 +875,36 @@
       left: 10px;
       padding: 4px 10px;
       border-radius: 999px;
-      background: rgba(11, 12, 14, 0.82);
+      background: rgba(11, 12, 14, 0.84);
       backdrop-filter: blur(6px);
       border: 1px solid rgba(79, 143, 166, 0.4);
       color: var(--accent-hover);
-      font-size: 0.68rem;
+      font-size: 0.65rem;
       font-weight: 600;
       text-transform: uppercase;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.08em;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .discount-badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      padding: 4px 8px;
+      border-radius: 6px;
+      background-color: var(--discount-bg);
+      color: var(--discount-text);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
     }
 
     :root[data-theme="light"] .product-tag {
-      background: rgba(255, 255, 255, 0.9);
+      background: rgba(255, 255, 255, 0.92);
       color: #28677f;
-    }
-
-    :root[data-theme="light"] .btn-primary,
-    :root[data-theme="light"] .filter-btn.active,
-    :root[data-theme="light"] .btn-cta {
-      color: #ffffff;
     }
 
     .product-body {
@@ -722,41 +913,69 @@
       flex-direction: column;
       justify-content: space-between;
       flex: 1;
-      gap: 14px;
+      gap: 12px;
     }
 
     .product-info h3 {
-      font-size: 1.02rem;
+      font-size: 1rem;
       font-weight: 600;
       color: var(--text-main);
       line-height: 1.35;
     }
 
     .product-info p {
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       color: var(--text-muted);
       margin-top: 6px;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
     }
 
     .product-footer {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
       padding-top: 12px;
       border-top: 1px solid var(--border);
+    }
+
+    .price-block {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .price-original-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+    }
+
+    .price-original {
+      color: var(--text-muted);
+      text-decoration: line-through;
+    }
+
+    .price-discount-inline {
+      color: #22c55e;
+      font-weight: 700;
+      font-size: 0.72rem;
     }
 
     .price-row {
       display: flex;
       align-items: baseline;
       justify-content: space-between;
-      gap: 8px;
+      gap: 6px;
     }
 
     .price-label {
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       text-transform: uppercase;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.08em;
       color: var(--text-muted);
     }
 
@@ -764,29 +983,43 @@
       font-size: 1.2rem;
       font-weight: 700;
       color: var(--text-main);
-      letter-spacing: 0.02em;
+      letter-spacing: 0.01em;
     }
 
     .btn-cta {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 6px;
       width: 100%;
-      padding: 10px 14px;
+      padding: 10px 12px;
       border-radius: var(--radius-sm);
       background-color: var(--accent);
       color: #0B0C0E;
       font-weight: 600;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       text-decoration: none;
-      letter-spacing: 0.04em;
-      transition: background-color 0.2s ease, transform 0.2s ease;
+      letter-spacing: 0.03em;
+      transition: filter 0.2s ease, transform 0.2s ease;
     }
 
     .btn-cta:hover {
-      background-color: var(--accent-hover);
+      filter: brightness(1.08);
       transform: translateY(-1px);
+    }
+
+    /* Botão CTA com a cor oficial de cada loja */
+    .product-card[data-store="shopee"] .btn-cta {
+      background-color: var(--store-shopee);
+      color: #ffffff;
+    }
+    .product-card[data-store="aliexpress"] .btn-cta {
+      background-color: var(--store-aliexpress);
+      color: #ffffff;
+    }
+    .product-card[data-store="mercadolivre"] .btn-cta {
+      background-color: var(--store-ml);
+      color: var(--store-ml-text);
     }
 
     .empty-state {
@@ -865,15 +1098,161 @@
 
     .product-card.hidden { display: none; }
 
-    @media (max-width: 540px) {
+    /* RESPONSIVO: CELULAR (PLAYER NO TOPO + 2 COLUNAS DE PRODUTOS) */
+    @media (max-width: 600px) {
       .nav-links { display: none; }
-      .topbar-inner { padding: 10px 14px; }
-      .theme-toggle { padding: 7px 10px; font-size: 0.72rem; }
       .side-bars { display: none; }
-      body { padding-left: 58px; }
-      .music-player { left: 8px; width: 44px; }
+
+      body {
+        padding-left: 0;
+      }
+
+      /* Player vira barra horizontal fixa no topo */
+      .music-player {
+        position: sticky;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 46px;
+        border-radius: 0;
+        border-left: none;
+        border-right: none;
+        border-top: none;
+        border-bottom: 1px solid var(--player-border);
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0 12px;
+        gap: 10px;
+        z-index: 70;
+      }
+
+      .player-controls {
+        flex-direction: row;
+        gap: 6px;
+      }
+
+      .btn-control {
+        width: 28px;
+        height: 28px;
+        font-size: 0.78rem;
+      }
+
+      .btn-track {
+        width: 24px;
+        height: 24px;
+        font-size: 0.65rem;
+      }
+
+      .track-info {
+        writing-mode: horizontal-tb;
+        transform: none;
+        max-height: none;
+        flex: 1;
+        min-width: 0;
+        font-size: 0.78rem;
+        font-weight: 500;
+        text-align: center;
+      }
+
+      .volume-container {
+        flex-direction: row;
+        gap: 6px;
+      }
+
+      .volume-slider-wrapper {
+        height: auto;
+        width: 56px;
+      }
+
+      .music-player input[type="range"] {
+        transform: none;
+        width: 54px;
+      }
+
+      /* Topbar fica logo abaixo do player */
+      .topbar {
+        top: 46px;
+      }
+
+      .topbar-inner { padding: 10px 14px; }
+      .theme-toggle { padding: 6px 10px; font-size: 0.72rem; }
       h1 { font-size: 1.75rem; }
-      .container { padding: 28px 14px 48px; gap: 36px; }
+      .container { padding: 24px 12px 48px; gap: 32px; }
+
+      .filters-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+      }
+
+      .category-dropdown {
+        width: 100%;
+      }
+
+      .category-toggle {
+        width: 100%;
+      }
+
+      .category-menu {
+        left: 0;
+        right: 0;
+      }
+
+      /* Grade de produtos com 2 colunas no celular */
+      .products-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .product-body {
+        padding: 10px;
+        gap: 8px;
+      }
+
+      .product-info h3 {
+        font-size: 0.82rem;
+        line-height: 1.25;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+
+      .product-info p {
+        display: none;
+      }
+
+      .product-tag {
+        font-size: 0.56rem;
+        padding: 3px 6px;
+        top: 6px;
+        left: 6px;
+      }
+
+      .discount-badge {
+        font-size: 0.58rem;
+        padding: 3px 6px;
+        top: 6px;
+        right: 6px;
+      }
+
+      .price-original-row {
+        font-size: 0.68rem;
+      }
+
+      .price-label {
+        display: none;
+      }
+
+      .price-value {
+        font-size: 0.96rem;
+      }
+
+      .btn-cta {
+        padding: 8px 6px;
+        font-size: 0.72rem;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -900,20 +1279,23 @@
     <div class="bar"></div><div class="bar"></div><div class="bar"></div>
   </div>
 
+  <!-- Player de Música com 2 faixas -->
   <aside class="music-player" aria-label="Player de música">
-    <button id="play-pause-btn" class="btn-control" type="button" title="Tocar / Pausar">▶</button>
-    <span class="track-info" title="Rainy City Dreams">Rainy City Dreams</span>
+    <div class="player-controls">
+      <button id="prev-track-btn" class="btn-track" type="button" title="Música anterior" aria-label="Música anterior">⏮</button>
+      <button id="play-pause-btn" class="btn-control" type="button" title="Tocar / Pausar" aria-label="Tocar ou pausar">▶</button>
+      <button id="next-track-btn" class="btn-track" type="button" title="Próxima música" aria-label="Próxima música">⏭</button>
+    </div>
+    <span class="track-info" id="track-title" title="Rainy City Dreams">Rainy City Dreams</span>
     <div class="volume-container">
-      <button id="mute-btn" class="volume-icon" type="button" title="Silenciar">🔊</button>
+      <button id="mute-btn" class="volume-icon" type="button" title="Silenciar" aria-label="Silenciar">🔊</button>
       <div class="volume-slider-wrapper">
         <input type="range" id="volume-slider" min="0" max="1" step="0.01" value="0.5" aria-label="Volume" />
       </div>
     </div>
   </aside>
 
-  <audio id="bg-music" loop preload="metadata">
-    <source src="Rainy_City_Dreams_320kbps_44100Hz.mp3" type="audio/mpeg" />
-  </audio>
+  <audio id="bg-music" preload="metadata"></audio>
 
   <nav class="topbar" aria-label="Navegação principal">
     <div class="topbar-inner">
@@ -959,7 +1341,7 @@
         <article class="step-card">
           <div class="step-number">02</div>
           <h3>Filtre por loja e categoria</h3>
-          <p>Use os filtros abaixo para separar por loja (Shopee, AliExpress ou Mercado Livre) e por categoria (áudio, ferramentas, moto, acessórios ou cuidados).</p>
+          <p>Use os filtros abaixo para separar por loja (Shopee, AliExpress ou Mercado Livre) e escolha a categoria no menu unificado.</p>
         </article>
         <article class="step-card">
           <div class="step-number">03</div>
@@ -978,7 +1360,7 @@
         <p class="section-subtitle">Acompanhe as frequências, vídeos e atualizações do Sylenns.</p>
       </div>
       <nav class="links-grid" aria-label="Canais oficiais Sylenns">
-        <a href="https://open.spotify.com/user/31tumdqft7eh5h6qaytcetdzelqi?si=c67d65ca75b84dcc" target="_blank" rel="noopener noreferrer" class="btn-link">
+        <a href="https://open.spotify.com/" target="_blank" rel="noopener noreferrer" class="btn-link">
           <div class="btn-info">
             <strong>Ouvir no Spotify</strong>
             <span>Frequências e playlists oficiais</span>
@@ -1018,29 +1400,48 @@
         <p class="section-subtitle">Produtos separados por loja afiliada (Shopee, AliExpress e Mercado Livre) e por categoria.</p>
       </div>
 
-      <span class="filter-label">Filtrar por loja</span>
-      <div class="filter-bar" id="store-filters" role="group" aria-label="Filtrar produtos por loja">
-        <button class="filter-btn active" data-store="todas" type="button">Todas as lojas</button>
-        <button class="filter-btn" data-store="shopee" type="button">Shopee</button>
-        <button class="filter-btn" data-store="aliexpress" type="button">AliExpress</button>
-        <button class="filter-btn" data-store="mercadolivre" type="button">Mercado Livre</button>
-      </div>
+      <div class="filters-toolbar">
+        <div>
+          <span class="filter-label">Filtrar por loja</span>
+          <div class="filter-bar" id="store-filters" role="group" aria-label="Filtrar produtos por loja">
+            <button class="filter-btn active" data-store="todas" type="button">Todas as lojas</button>
+            <button class="filter-btn" data-store="shopee" type="button">
+              <span class="store-icon" aria-hidden="true">🛍️</span> Shopee
+            </button>
+            <button class="filter-btn" data-store="aliexpress" type="button">
+              <span class="store-icon" aria-hidden="true">🛒</span> AliExpress
+            </button>
+            <button class="filter-btn" data-store="mercadolivre" type="button">
+              <span class="store-icon" aria-hidden="true">🤝</span> Mercado Livre
+            </button>
+          </div>
+        </div>
 
-      <span class="filter-label">Filtrar por categoria</span>
-      <div class="filter-bar" id="category-filters" role="group" aria-label="Filtrar produtos por categoria">
-        <button class="filter-btn active" data-filter="todos" type="button">Todos</button>
-        <button class="filter-btn" data-filter="audio" type="button">Áudio</button>
-        <button class="filter-btn" data-filter="ferramentas" type="button">Ferramentas</button>
-        <button class="filter-btn" data-filter="moto" type="button">Moto</button>
-        <button class="filter-btn" data-filter="acessorios" type="button">Acessórios</button>
-        <button class="filter-btn" data-filter="cuidados" type="button">Cuidados</button>
+        <div>
+          <span class="filter-label">Categoria</span>
+          <div class="category-dropdown" id="category-dropdown">
+            <button class="category-toggle" id="category-toggle-btn" type="button" aria-expanded="false" aria-haspopup="listbox">
+              <span id="category-current-label">Todas as categorias</span>
+              <span class="category-chevron" aria-hidden="true">▼</span>
+            </button>
+            <div class="category-menu" id="category-menu" role="listbox" aria-label="Opções de categoria">
+              <button class="category-option active" data-filter="todos" type="button" role="option" aria-selected="true">Todas as categorias</button>
+              <button class="category-option" data-filter="audio" type="button" role="option" aria-selected="false">Áudio</button>
+              <button class="category-option" data-filter="ferramentas" type="button" role="option" aria-selected="false">Ferramentas</button>
+              <button class="category-option" data-filter="moto" type="button" role="option" aria-selected="false">Moto</button>
+              <button class="category-option" data-filter="acessorios" type="button" role="option" aria-selected="false">Acessórios</button>
+              <button class="category-option" data-filter="cuidados" type="button" role="option" aria-selected="false">Cuidados</button>
+            </div>
+          </div>
+        </div>
       </div>
 
       <div class="products-grid" id="products-grid">
         <!-- Fallback inicial caso produtos.json ainda não exista -->
         <article class="product-card" data-store="shopee" data-category="ferramentas">
           <div class="product-media">
-            <span class="product-tag">Ferramentas • Shopee</span>
+            <span class="product-tag">Ferramentas • 🛍️ Shopee</span>
+            <span class="discount-badge">-35%</span>
             <img src="download.png" alt="Kit 46 peças de ferramentas multifuncionais com maleta vermelha e chave catraca">
           </div>
           <div class="product-body">
@@ -1049,11 +1450,17 @@
               <p>Chave catraca reversível, resistente à pressão e à abrasão. Ideal para pequenos reparos e manutenção.</p>
             </div>
             <div class="product-footer">
-              <div class="price-row">
-                <span class="price-label">Preço médio</span>
-                <span class="price-value">R$ 00,00</span>
+              <div class="price-block">
+                <div class="price-original-row">
+                  <span class="price-original">R$ 89,90</span>
+                  <span class="price-discount-inline">35% OFF</span>
+                </div>
+                <div class="price-row">
+                  <span class="price-label">Por apenas</span>
+                  <span class="price-value">R$ 58,40</span>
+                </div>
               </div>
-              <a href="https://s.shopee.com.br/3g6LG29Pfp" target="_blank" rel="noopener noreferrer" class="btn-cta">Ver oferta na Shopee →</a>
+              <a href="https://s.shopee.com.br/3g6LG29Pfp" target="_blank" rel="noopener noreferrer" class="btn-cta">Ver na Shopee →</a>
             </div>
           </div>
         </article>
@@ -1087,6 +1494,7 @@
   </main>
 
   <script>
+    // Tema Claro / Escuro
     const themeToggle = document.getElementById('theme-toggle');
     function applyTheme(theme) {
       document.documentElement.dataset.theme = theme;
@@ -1102,12 +1510,35 @@
       localStorage.setItem('sylenns-theme', next);
     });
 
+    // Playlist de Músicas
+    const playlist = [
+      { title: 'Rainy City Dreams', src: 'Rainy_City_Dreams_320kbps_44100Hz.mp3' },
+      { title: 'Lo-Fi Rain on the Windowsill', src: 'LoFi_Rain_on_the_Windowsill.mp3' }
+    ];
+    let currentTrackIndex = 0;
+
     const audio = document.getElementById('bg-music');
+    const trackTitleEl = document.getElementById('track-title');
     const playPauseBtn = document.getElementById('play-pause-btn');
+    const prevTrackBtn = document.getElementById('prev-track-btn');
+    const nextTrackBtn = document.getElementById('next-track-btn');
     const muteBtn = document.getElementById('mute-btn');
     const volumeSlider = document.getElementById('volume-slider');
 
     audio.volume = Number(volumeSlider.value);
+
+    function loadTrack(index, autoPlay = false) {
+      currentTrackIndex = (index + playlist.length) % playlist.length;
+      const track = playlist[currentTrackIndex];
+      audio.src = track.src;
+      trackTitleEl.textContent = track.title;
+      trackTitleEl.title = track.title;
+      if (autoPlay) {
+        audio.play().then(syncPlayIcon).catch(syncPlayIcon);
+      } else {
+        syncPlayIcon();
+      }
+    }
 
     function syncPlayIcon() { playPauseBtn.textContent = audio.paused ? '▶' : '⏸'; }
     function syncVolumeIcon() {
@@ -1115,9 +1546,23 @@
       else muteBtn.textContent = audio.volume < 0.5 ? '🔉' : '🔊';
     }
 
+    loadTrack(0, false);
+
+    audio.addEventListener('ended', () => {
+      loadTrack(currentTrackIndex + 1, true);
+    });
+
     playPauseBtn.addEventListener('click', () => {
       if (audio.paused) audio.play().then(syncPlayIcon).catch(() => {});
       else { audio.pause(); syncPlayIcon(); }
+    });
+
+    prevTrackBtn.addEventListener('click', () => {
+      loadTrack(currentTrackIndex - 1, true);
+    });
+
+    nextTrackBtn.addEventListener('click', () => {
+      loadTrack(currentTrackIndex + 1, true);
     });
 
     volumeSlider.addEventListener('input', (e) => {
@@ -1143,6 +1588,7 @@
     document.addEventListener('pointerdown', unlockAudio, { once: true });
     document.addEventListener('keydown', unlockAudio, { once: true });
 
+    // Animação de fundo
     (() => {
       const canvas = document.getElementById('ambient-canvas');
       const ctx = canvas.getContext('2d');
@@ -1256,10 +1702,13 @@
       requestAnimationFrame(draw);
     })();
 
-    // Vitrine dinâmica via produtos.json + filtros combinados
+    // Vitrine dinâmica via produtos.json + filtros combinados + dropdown unificado
     const productsGrid = document.getElementById('products-grid');
     const storeFiltersEl = document.getElementById('store-filters');
-    const categoryFiltersEl = document.getElementById('category-filters');
+    const categoryDropdown = document.getElementById('category-dropdown');
+    const categoryToggleBtn = document.getElementById('category-toggle-btn');
+    const categoryMenu = document.getElementById('category-menu');
+    const categoryCurrentLabel = document.getElementById('category-current-label');
 
     let selectedStore = 'todas';
     let selectedCategory = 'todos';
@@ -1290,11 +1739,37 @@
       return s || 'outro';
     }
 
+    function getStoreEmoji(storeSlug) {
+      if (storeSlug === 'shopee') return '🛍️';
+      if (storeSlug === 'aliexpress') return '🛒';
+      if (storeSlug === 'mercadolivre') return '🤝';
+      return '🏷️';
+    }
+
+    function parsePrice(val) {
+      const num = Number(String(val ?? 0).replace(',', '.').replace(/[^\d.-]/g, ''));
+      return Number.isFinite(num) && num > 0 ? num : 0;
+    }
+
     function formatPrice(val) {
-      const num = Number(String(val ?? 0).replace(',', '.'));
-      if (!Number.isFinite(num) || num <= 0) return 'Ver no anúncio';
+      const num = parsePrice(val);
+      if (num <= 0) return 'Ver no anúncio';
       return 'R$ ' + num.toFixed(2).replace('.', ',');
     }
+
+    // Abre / fecha dropdown de categorias
+    categoryToggleBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const isOpen = categoryDropdown.classList.toggle('open');
+      categoryToggleBtn.setAttribute('aria-expanded', String(isOpen));
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!categoryDropdown.contains(e.target)) {
+        categoryDropdown.classList.remove('open');
+        categoryToggleBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
 
     function bindStoreButtons() {
       const buttons = storeFiltersEl.querySelectorAll('.filter-btn');
@@ -1308,13 +1783,20 @@
       });
     }
 
-    function bindCategoryButtons() {
-      const buttons = categoryFiltersEl.querySelectorAll('.filter-btn');
-      buttons.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          buttons.forEach((b) => b.classList.remove('active'));
-          btn.classList.add('active');
-          selectedCategory = btn.dataset.filter;
+    function bindCategoryOptions() {
+      const options = categoryMenu.querySelectorAll('.category-option');
+      options.forEach((opt) => {
+        opt.addEventListener('click', () => {
+          options.forEach((o) => {
+            o.classList.remove('active');
+            o.setAttribute('aria-selected', 'false');
+          });
+          opt.classList.add('active');
+          opt.setAttribute('aria-selected', 'true');
+          selectedCategory = opt.dataset.filter;
+          categoryCurrentLabel.textContent = opt.textContent;
+          categoryDropdown.classList.remove('open');
+          categoryToggleBtn.setAttribute('aria-expanded', 'false');
           applyProductFilters();
         });
       });
@@ -1344,7 +1826,7 @@
     function renderProdutosFromJson(produtos) {
       if (!Array.isArray(produtos) || produtos.length === 0) return;
 
-      // Atualiza filtros de categoria com base no JSON
+      // Atualiza menu unificado de categorias com base no JSON
       const categoriasMap = new Map();
       produtos.forEach((p) => {
         const label = (p.categoria || 'Geral').trim();
@@ -1352,18 +1834,20 @@
         if (!categoriasMap.has(slug)) categoriasMap.set(slug, label);
       });
 
-      categoryFiltersEl.innerHTML =
-        `<button class="filter-btn active" data-filter="todos" type="button">Todos</button>` +
+      categoryMenu.innerHTML =
+        `<button class="category-option active" data-filter="todos" type="button" role="option" aria-selected="true">Todas as categorias</button>` +
         Array.from(categoriasMap.entries())
-          .map(([slug, label]) => `<button class="filter-btn" data-filter="${escapeHtml(slug)}" type="button">${escapeHtml(label)}</button>`)
+          .map(([slug, label]) => `<button class="category-option" data-filter="${escapeHtml(slug)}" type="button" role="option" aria-selected="false">${escapeHtml(label)}</button>`)
           .join('');
       selectedCategory = 'todos';
-      bindCategoryButtons();
+      categoryCurrentLabel.textContent = 'Todas as categorias';
+      bindCategoryOptions();
 
-      // Renderiza cards usando URL externa de imagem (sem upload para o Git)
+      // Renderiza cards com preço original e desconto
       productsGrid.innerHTML = produtos
         .map((p) => {
           const storeSlug = normalizeStore(p.loja);
+          const storeEmoji = getStoreEmoji(storeSlug);
           const storeLabel = p.loja || 'Loja';
           const catLabel = p.categoria || 'Achado';
           const catSlug = slugify(catLabel) || 'geral';
@@ -1372,10 +1856,21 @@
           const img = p.imagem || '';
           const link = p.link || '#';
 
+          const precoAtual = parsePrice(p.preco);
+          const precoOrig = parsePrice(p.preco_original ?? p.precoOriginal ?? p.preco_antigo ?? 0);
+          let descontoPct = Number(String(p.desconto ?? '').replace(/[^\d]/g, '')) || 0;
+
+          if (!descontoPct && precoOrig > precoAtual && precoAtual > 0) {
+            descontoPct = Math.round(((precoOrig - precoAtual) / precoOrig) * 100);
+          }
+
+          const hasDiscount = precoOrig > precoAtual && precoAtual > 0;
+
           return `
             <article class="product-card" data-store="${escapeHtml(storeSlug)}" data-category="${escapeHtml(catSlug)}">
               <div class="product-media">
-                <span class="product-tag">${escapeHtml(catLabel)} • ${escapeHtml(storeLabel)}</span>
+                <span class="product-tag">${escapeHtml(catLabel)} • ${storeEmoji} ${escapeHtml(storeLabel)}</span>
+                ${descontoPct > 0 ? `<span class="discount-badge">-${descontoPct}%</span>` : ''}
                 ${img ? `<img src="${escapeHtml(img)}" alt="${escapeHtml(titulo)}" loading="lazy" onerror="this.remove();">` : 'Sem foto'}
               </div>
               <div class="product-body">
@@ -1384,11 +1879,19 @@
                   <p>${escapeHtml(desc)}</p>
                 </div>
                 <div class="product-footer">
-                  <div class="price-row">
-                    <span class="price-label">Preço médio</span>
-                    <span class="price-value">${formatPrice(p.preco)}</span>
+                  <div class="price-block">
+                    ${(hasDiscount || descontoPct > 0) ? `
+                      <div class="price-original-row">
+                        ${hasDiscount ? `<span class="price-original">${formatPrice(precoOrig)}</span>` : ''}
+                        ${descontoPct > 0 ? `<span class="price-discount-inline">${descontoPct}% OFF</span>` : ''}
+                      </div>
+                    ` : ''}
+                    <div class="price-row">
+                      <span class="price-label">Por apenas</span>
+                      <span class="price-value">${formatPrice(precoAtual)}</span>
+                    </div>
                   </div>
-                  <a href="${escapeHtml(link)}" target="_blank" rel="noopener noreferrer" class="btn-cta">Ver oferta em ${escapeHtml(storeLabel)} →</a>
+                  <a href="${escapeHtml(link)}" target="_blank" rel="noopener noreferrer" class="btn-cta">Ver na ${escapeHtml(storeLabel)} →</a>
                 </div>
               </div>
             </article>
@@ -1400,7 +1903,7 @@
     }
 
     bindStoreButtons();
-    bindCategoryButtons();
+    bindCategoryOptions();
     applyProductFilters();
 
     fetch('./produtos.json', { cache: 'no-store' })
