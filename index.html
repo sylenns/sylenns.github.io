@@ -1033,7 +1033,7 @@
     }
 
     .faq-list {
-      display: flex;      
+      display: flex;
       flex-direction: column;
       gap: 10px;
     }
@@ -1044,7 +1044,7 @@
       border-radius: var(--radius-md);
       padding: 14px 18px;
       transition: border-color 0.2s ease;
-    }    
+    }
 
     details.faq-item[open] {
       border-color: rgba(79, 143, 166, 0.45);
@@ -1263,7 +1263,24 @@
       }
       #ambient-canvas { display: none; }
     }
-  </style>
+  
+    .advanced-filters{display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:12px;margin:12px 0 8px}
+    .price-filter-fields{display:flex;align-items:end;flex-wrap:wrap;gap:10px}
+    .price-filter-fields label{display:grid;gap:5px;color:var(--text-muted);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase}
+    .price-filter-fields input{width:135px;padding:10px 12px;border:1px solid var(--border);border-radius:9px;background:var(--bg-card);color:var(--text-main);font:inherit;font-size:.85rem}
+    .price-filter-fields input:focus{outline:2px solid var(--accent);outline-offset:2px}
+    .products-count{color:var(--text-muted);font-size:.8rem}
+    .store-counts{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
+    .store-count-chip{padding:7px 11px;border:1px solid var(--border);border-radius:999px;background:var(--bg-surface);color:var(--text-soft);font-size:.76rem}
+    .store-count-chip strong{color:var(--text-main);margin-left:4px}
+    .cookie-banner{position:fixed;z-index:1000;left:20px;right:20px;bottom:20px;max-width:760px;margin:auto;padding:18px;border:1px solid var(--border-hover);border-radius:14px;background:var(--bg-surface);color:var(--text-main);box-shadow:0 18px 55px rgba(0,0,0,.45);display:none}
+    .cookie-banner.show{display:block}
+    .cookie-banner p{color:var(--text-muted);font-size:.86rem;margin:7px 0 13px}
+    .cookie-actions{display:flex;flex-wrap:wrap;gap:9px}
+    .cookie-actions button{border:1px solid var(--border);border-radius:999px;padding:9px 14px;background:var(--bg-card);color:var(--text-main);cursor:pointer;font:inherit;font-size:.8rem}
+    .cookie-actions .cookie-accept{background:var(--accent);color:#081014;border-color:var(--accent);font-weight:700}
+    @media(max-width:600px){.advanced-filters{align-items:stretch}.price-filter-fields{width:100%}.price-filter-fields label{flex:1;min-width:115px}.price-filter-fields input{width:100%}.cookie-banner{left:10px;right:10px;bottom:10px}}
+</style>
 </head>
 <body>
   <canvas id="ambient-canvas" aria-hidden="true"></canvas>
@@ -1436,6 +1453,16 @@
         </div>
       </div>
 
+      <div class="advanced-filters" aria-label="Filtros de preço e quantidade">
+        <div class="price-filter-fields">
+          <label>Preço mínimo (R$)<input id="price-min" type="number" min="0" step="0.01" placeholder="0,00"></label>
+          <label>Preço máximo (R$)<input id="price-max" type="number" min="0" step="0.01" placeholder="Sem limite"></label>
+          <button id="clear-filters" class="filter-btn" type="button">Limpar filtros</button>
+        </div>
+        <p id="products-count" class="products-count" aria-live="polite">Mostrando produtos</p>
+      </div>
+      <div class="store-counts" id="store-counts" aria-label="Quantidade de produtos por loja"></div>
+
       <div class="products-grid" id="products-grid">
         <!-- Fallback inicial caso produtos.json ainda não exista -->
         <article class="product-card" data-store="shopee" data-category="ferramentas">
@@ -1493,6 +1520,15 @@
     </footer>
   </main>
 
+  <section class="cookie-banner" id="cookie-banner" role="dialog" aria-live="polite" aria-label="Preferências de cookies">
+    <strong>🍪 Sua privacidade importa</strong>
+    <p>Usamos armazenamento local necessário para lembrar suas preferências, como o tema e sua escolha de cookies. Você pode aceitar ou recusar cookies opcionais.</p>
+    <div class="cookie-actions">
+      <button class="cookie-accept" id="accept-cookies" type="button">Aceitar cookies</button>
+      <button id="reject-cookies" type="button">Somente necessários</button>
+    </div>
+  </section>
+
   <script>
     // Tema Claro / Escuro
     const themeToggle = document.getElementById('theme-toggle');
@@ -1510,12 +1546,21 @@
       localStorage.setItem('sylenns-theme', next);
     });
 
+    const cookieBanner = document.getElementById('cookie-banner');
+    if (!localStorage.getItem('sylenns-cookie-consent')) cookieBanner.classList.add('show');
+    document.getElementById('accept-cookies').addEventListener('click', () => {
+      localStorage.setItem('sylenns-cookie-consent', 'accepted');
+      cookieBanner.classList.remove('show');
+    });
+    document.getElementById('reject-cookies').addEventListener('click', () => {
+      localStorage.setItem('sylenns-cookie-consent', 'necessary-only');
+      cookieBanner.classList.remove('show');
+    });
+
     // Playlist de Músicas
-    // Playlist de Músicas
-        // Playlist de Músicas
     const playlist = [
       { title: 'Rainy City Dreams', src: 'Rainy_City_Dreams_320kbps_44100Hz.mp3' },
-      { title: 'Lo-Fi Rain on the Windowsill', src: 'Lofi_Rain_on_the_Windowsill.mp3' }
+      { title: 'Lo-Fi Rain on the Windowsill', src: 'LoFi_Rain_on_the_Windowsill.mp3' }
     ];
     let currentTrackIndex = 0;
 
@@ -1529,62 +1574,34 @@
 
     audio.volume = Number(volumeSlider.value);
 
-    function syncPlayIcon() {
-      playPauseBtn.textContent = audio.paused ? '▶' : '⏸';
-    }
-
-    function syncVolumeIcon() {
-      if (audio.muted || audio.volume === 0) muteBtn.textContent = '🔇';
-      else muteBtn.textContent = audio.volume < 0.5 ? '🔉' : '🔊';
-    }
-
     function loadTrack(index, autoPlay = false) {
       currentTrackIndex = (index + playlist.length) % playlist.length;
       const track = playlist[currentTrackIndex];
-
-      audio.pause();
-      audio.src = encodeURI(track.src);
+      audio.src = track.src;
       trackTitleEl.textContent = track.title;
       trackTitleEl.title = track.title;
-      audio.load();
-
       if (autoPlay) {
-        audio.play().then(syncPlayIcon).catch((err) => {
-          console.warn('Play bloqueado ou falhou:', err);
-          syncPlayIcon();
-        });
+        audio.play().then(syncPlayIcon).catch(syncPlayIcon);
       } else {
         syncPlayIcon();
       }
     }
 
+    function syncPlayIcon() { playPauseBtn.textContent = audio.paused ? '▶' : '⏸'; }
+    function syncVolumeIcon() {
+      if (audio.muted || audio.volume === 0) muteBtn.textContent = '🔇';
+      else muteBtn.textContent = audio.volume < 0.5 ? '🔉' : '🔊';
+    }
+
     loadTrack(0, false);
-
-    audio.addEventListener('play', syncPlayIcon);
-    audio.addEventListener('pause', syncPlayIcon);
-
-    audio.addEventListener('error', () => {
-      const atual = playlist[currentTrackIndex];
-      trackTitleEl.textContent = `Erro: ${atual.src}`;
-      trackTitleEl.title = `Falha ao carregar ${atual.src}`;
-      syncPlayIcon();
-      console.warn('Falha ao carregar áudio:', audio.error, atual.src);
-    });
 
     audio.addEventListener('ended', () => {
       loadTrack(currentTrackIndex + 1, true);
     });
 
     playPauseBtn.addEventListener('click', () => {
-      if (audio.paused) {
-        audio.play().then(syncPlayIcon).catch((err) => {
-          console.warn('Falha ao iniciar:', err);
-          syncPlayIcon();
-        });
-      } else {
-        audio.pause();
-        syncPlayIcon();
-      }
+      if (audio.paused) audio.play().then(syncPlayIcon).catch(() => {});
+      else { audio.pause(); syncPlayIcon(); }
     });
 
     prevTrackBtn.addEventListener('click', () => {
@@ -1605,7 +1622,6 @@
       audio.muted = !audio.muted;
       syncVolumeIcon();
     });
-
 
     window.addEventListener('DOMContentLoaded', () => {
       audio.play().then(syncPlayIcon).catch(syncPlayIcon);
@@ -1740,6 +1756,10 @@
     const categoryToggleBtn = document.getElementById('category-toggle-btn');
     const categoryMenu = document.getElementById('category-menu');
     const categoryCurrentLabel = document.getElementById('category-current-label');
+    const priceMinInput = document.getElementById('price-min');
+    const priceMaxInput = document.getElementById('price-max');
+    const productsCountEl = document.getElementById('products-count');
+    const storeCountsEl = document.getElementById('store-counts');
 
     let selectedStore = 'todas';
     let selectedCategory = 'todos';
@@ -1836,20 +1856,26 @@
     function applyProductFilters() {
       const cards = productsGrid.querySelectorAll('.product-card');
       let visible = 0;
+      const minPrice = priceMinInput.value === '' ? 0 : Number(priceMinInput.value);
+      const maxPrice = priceMaxInput.value === '' ? Infinity : Number(priceMaxInput.value);
 
       cards.forEach((card) => {
+        const price = Number(card.dataset.price || 0);
         const matchStore = selectedStore === 'todas' || card.dataset.store === selectedStore;
         const matchCategory = selectedCategory === 'todos' || card.dataset.category === selectedCategory;
-        const show = matchStore && matchCategory;
+        const hasPriceFilter = priceMinInput.value !== '' || priceMaxInput.value !== '';
+        const matchPrice = !hasPriceFilter || (price > 0 && price >= minPrice && price <= maxPrice);
+        const show = matchStore && matchCategory && matchPrice;
         card.classList.toggle('hidden', !show);
         if (show) visible++;
       });
+      productsCountEl.textContent = `Exibindo ${visible} ${visible === 1 ? 'produto' : 'produtos'}`;
 
       productsGrid.querySelector('.empty-state')?.remove();
       if (visible === 0) {
         const empty = document.createElement('div');
         empty.className = 'empty-state';
-        empty.textContent = 'Nenhum achado encontrado para essa combinação de loja e categoria.';
+        empty.textContent = 'Nenhum produto encontrado com esses filtros. Ajuste a loja, categoria ou faixa de preço.';
         productsGrid.appendChild(empty);
       }
     }
@@ -1898,7 +1924,7 @@
           const hasDiscount = precoOrig > precoAtual && precoAtual > 0;
 
           return `
-            <article class="product-card" data-store="${escapeHtml(storeSlug)}" data-category="${escapeHtml(catSlug)}">
+            <article class="product-card" data-store="${escapeHtml(storeSlug)}" data-category="${escapeHtml(catSlug)}" data-price="${precoAtual}">
               <div class="product-media">
                 <span class="product-tag">${escapeHtml(catLabel)} • ${storeEmoji} ${escapeHtml(storeLabel)}</span>
                 ${descontoPct > 0 ? `<span class="discount-badge">-${descontoPct}%</span>` : ''}
@@ -1930,11 +1956,39 @@
         })
         .join('');
 
+      updateStoreCounts();
       applyProductFilters();
     }
 
+    function updateStoreCounts() {
+      const cards = [...productsGrid.querySelectorAll('.product-card')];
+      const stores = [['shopee', 'Shopee'], ['aliexpress', 'AliExpress'], ['mercadolivre', 'Mercado Livre']];
+      storeCountsEl.innerHTML = stores.map(([slug, label]) => {
+        const count = cards.filter(card => card.dataset.store === slug).length;
+        return `<span class="store-count-chip">${label}<strong>${count}</strong></span>`;
+      }).join('') + `<span class="store-count-chip">Total<strong>${cards.length}</strong></span>`;
+    }
+
+    priceMinInput.addEventListener('input', applyProductFilters);
+    priceMaxInput.addEventListener('input', applyProductFilters);
+    document.getElementById('clear-filters').addEventListener('click', () => {
+      priceMinInput.value = '';
+      priceMaxInput.value = '';
+      selectedStore = 'todas';
+      selectedCategory = 'todos';
+      storeFiltersEl.querySelectorAll('.filter-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.store === 'todas'));
+      categoryMenu.querySelectorAll('.category-option').forEach(opt => {
+        const active = opt.dataset.filter === 'todos';
+        opt.classList.toggle('active', active);
+        opt.setAttribute('aria-selected', String(active));
+      });
+      categoryCurrentLabel.textContent = 'Todas as categorias';
+      applyProductFilters();
+    });
+
     bindStoreButtons();
     bindCategoryOptions();
+    updateStoreCounts();
     applyProductFilters();
 
     fetch('./produtos.json', { cache: 'no-store' })
